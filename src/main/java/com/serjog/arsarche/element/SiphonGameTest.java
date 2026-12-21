@@ -56,7 +56,7 @@ public class SiphonGameTest {
         helper.setBlock(JAR, jarBlocks.block().get());
         helper.setBlock(SOURCE, source);
         ElementJarBlockEntity jar = helper.getBlockEntity(JAR);
-        int perUse = element.config().siphonPerUse().getAsInt(), uses = element.config().siphonUsesPerBlock().getAsInt();
+        int perUse = element.config().siphonPerUse().getAsInt(), uses = siphon.resultFor(source.defaultBlockState()).uses();
 
         for (int use = 1; use <= uses; use++) {
             helper.assertTrue(helper.getBlockState(SOURCE).getFluidState().isSource(), "source still there before use " + use);

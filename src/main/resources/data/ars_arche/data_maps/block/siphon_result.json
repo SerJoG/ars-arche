@@ -1,0 +1,6 @@
+{
+  "values": {
+    "minecraft:water": { "element": "water", "result": "minecraft:air", "uses": 3 },
+    "minecraft:lava": { "element": "fire", "result": "minecraft:air", "uses": 3 }
+  }
+}

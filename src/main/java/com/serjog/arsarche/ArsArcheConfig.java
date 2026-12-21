@@ -8,15 +8,14 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 public final class ArsArcheConfig {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
-    public static Element.Config element(String id, int sourcelinkPerBlock, int siphonPerUse, int siphonUsesPerBlock) {
+    public static Element.Config element(String id, int sourcelinkPerBlock, int siphonPerUse) {
         BUILDER.push(id);
         var config = new Element.Config(
                 BUILDER.comment("Source a sourcelink makes per " + id + " source block in range, every 5 seconds.")
                         .defineInRange("sourcelinkPerBlock", sourcelinkPerBlock, 0, 10000),
                 BUILDER.comment("Source the siphon glyph gives per use of a source block.")
-                        .defineInRange("siphonPerUse", siphonPerUse, 0, 10000),
-                BUILDER.comment("Siphon glyph uses before a source block is drained.")
-                        .defineInRange("siphonUsesPerBlock", siphonUsesPerBlock, 1, 1000));
+                        .defineInRange("siphonPerUse", siphonPerUse, 0, 10000));
+                // Uses before a block changes, and what it becomes, are data: data_maps/block/siphon_result.json.
         BUILDER.pop();
         return config;
     }

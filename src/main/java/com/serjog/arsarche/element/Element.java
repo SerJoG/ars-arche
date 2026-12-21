@@ -31,9 +31,9 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 public record Element(String id, String name, String sourceBlock, SpellSchool school, ParticleColor color, VoxelShape jarShape, VoxelShape sourcelinkShape, int light, Config config) {
 
     /** Balance numbers from config/ars_arche-common.toml. */
-    public record Config(ModConfigSpec.IntValue sourcelinkPerBlock, ModConfigSpec.IntValue siphonPerUse, ModConfigSpec.IntValue siphonUsesPerBlock) {}
+    public record Config(ModConfigSpec.IntValue sourcelinkPerBlock, ModConfigSpec.IntValue siphonPerUse) {}
 
-    /** Blocks this element's Source is drawn from; a tag so datapacks and KubeJS can add their own. */
+    /** Blocks this element's sourcelink draws from; a tag so datapacks and KubeJS can add their own. Glyphs use the siphon_result data map. */
     public TagKey<Block> sources() {
         return BlockTags.create(ResourceLocation.fromNamespaceAndPath(ArsArche.MODID, id + "_sources"));
     }

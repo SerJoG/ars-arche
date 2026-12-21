@@ -23,7 +23,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.phys.BlockHitResult;
 
@@ -53,19 +53,27 @@ public class EffectSiphon extends AbstractEffect {
         Set<BlockPos> targets = new LinkedHashSet<>();
         for (BlockPos p : SpellUtil.calcAOEBlocks(shooter, ray.getBlockPos(), ray, stats)) {
             // Spells pass through fluids and hit the block behind, so also check the fluid on the hit face.
-            if (element().isSource(level.getBlockState(p))) targets.add(p.immutable());
-            else if (element().isSource(level.getBlockState(p.relative(ray.getDirection())))) targets.add(p.relative(ray.getDirection()));
+            if (resultFor(level.getBlockState(p)) != null) targets.add(p.immutable());
+            else if (resultFor(level.getBlockState(p.relative(ray.getDirection()))) != null) targets.add(p.relative(ray.getDirection()));
         }
         for (BlockPos p : targets) siphon(server, p);
     }
 
+    /** This glyph's siphon result for a block, or null if it can't siphon it (other element, flowing fluid, no entry). */
+    public SiphonResult resultFor(BlockState state) {
+        SiphonResult result = state.getBlockHolder().getData(SiphonResult.DATA_MAP);
+        if (result == null || !result.element().equals(element().id())) return null;
+        return state.getFluidState().isEmpty() || state.getFluidState().isSource() ? result : null;
+    }
+
     /**
-     * Turns one source block at pos into Source for jars near it; the block is drained on its last use (see config).
-     * Yields less than a sourcelink over time, which keeps the block and needs no mana. A use only counts if a jar
-     * took some. Returns how much was given.
+     * Turns one block at pos into Source for jars near it; on its last use (siphon_result data map) the block becomes
+     * the result block. Yields less than a sourcelink over time, which keeps the block and needs no mana. A use only
+     * counts if a jar took some. Returns how much was given.
      */
     public int siphon(ServerLevel level, BlockPos pos) {
-        if (!element().isSource(level.getBlockState(pos))) return 0;
+        SiphonResult result = resultFor(level.getBlockState(pos));
+        if (result == null) return 0;
         int given = ElementJarBlockEntity.fillNearbyJars(level, pos, element(), ElementSourcelinkBlockEntity.JAR_RANGE, element().config().siphonPerUse().getAsInt());
         if (given == 0) return 0;
 
@@ -73,9 +81,9 @@ public class EffectSiphon extends AbstractEffect {
         LevelChunk chunk = level.getChunkAt(pos);
         Map<Long, Integer> uses = chunk.getData(ArsArche.SIPHON_USES);
         int used = uses.merge(pos.asLong(), 1, Integer::sum);
-        if (used >= element().config().siphonUsesPerBlock().getAsInt()) {
+        if (used >= result.uses()) {
             uses.remove(pos.asLong());
-            level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+            level.setBlockAndUpdate(pos, result.result().defaultBlockState());
         }
         chunk.setUnsaved(true);
         element().burst(level, pos);
@@ -107,7 +115,7 @@ public class EffectSiphon extends AbstractEffect {
     @Override
     public String getBookDescription() {
         return "Turns still " + element().sourceBlock() + " into " + element().name() + " Source for nearby " + element().name() + " Jars. Each "
-                + element().sourceBlock() + " block lasts " + element().config().siphonUsesPerBlock().getDefault() + " uses. Flowing "
+                + element().sourceBlock() + " block lasts a few uses. Flowing "
                 + element().sourceBlock() + " and other fluids give nothing, and nothing is used without a jar in range.";
     }
 }

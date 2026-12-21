@@ -26,7 +26,6 @@ Everything below works with plain datapacks and with [KubeJS](https://kubejs.com
 |---|---|---|
 | `sourcelinkPerBlock` | 50 | Source per source block in range, every 5 seconds |
 | `siphonPerUse` | 100 | Source per siphon glyph use of a source block |
-| `siphonUsesPerBlock` | 3 | Uses before the source block is drained |
 
 The glyphs' mana cost and tier are in Ars Nouveau's own glyph config.
 
@@ -39,6 +38,14 @@ The glyphs' mana cost and tier are in Ars Nouveau's own glyph config.
 ServerEvents.tags('block', event => {
   event.add('ars_arche:water_sources', 'minecraft:blue_ice')
 })
+```
+
+### Siphon results
+
+`data/ars_arche/data_maps/block/siphon_result.json` (NeoForge data map): what each siphon glyph does to a block, i.e. which element's Source it gives, what the block becomes and after how many uses. Defaults: water and lava become air after 3 uses.
+
+```json
+{ "values": { "minecraft:water": { "element": "water", "result": "minecraft:air", "uses": 3 } } }
 ```
 
 ### Recipes

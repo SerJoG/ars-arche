@@ -15,6 +15,7 @@ import com.serjog.arsarche.element.ElementJarBlockEntity;
 import com.serjog.arsarche.element.ElementSourcelinkBlock;
 import com.serjog.arsarche.element.ElementSourcelinkBlockEntity;
 import com.serjog.arsarche.element.Elements;
+import com.serjog.arsarche.element.SiphonResult;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -30,6 +31,7 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 
 // Must match mod_id in gradle.properties.
 @Mod(ArsArche.MODID)
@@ -100,5 +102,6 @@ public class ArsArche {
         BLOCK_ENTITIES.register(modEventBus);
         ATTACHMENTS.register(modEventBus);
         CREATIVE_TABS.register(modEventBus);
+        modEventBus.addListener((RegisterDataMapTypesEvent event) -> event.register(SiphonResult.DATA_MAP));
     }
 }
