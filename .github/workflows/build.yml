@@ -8,9 +8,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          fetch-tags: true
 
       - name: Setup JDK 21
         uses: actions/setup-java@v4
@@ -22,4 +19,19 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Build with Gradle
-        run: ./gradlew build
+        run: ./gradlew build stageClientTestMods
+
+      - name: Stage mods for the test client
+        run: |
+          mkdir -p run/mods
+          cp build/clientTestMods/*.jar run/mods
+
+      # Launches a real NeoForge client, joins a world and runs our GameTests (/test runall).
+      - name: Run Minecraft client
+        uses: headlesshq/mc-runtime-test@5.1.0
+        with:
+          mc: 1.21.1
+          modloader: neoforge
+          mc-runtime-test: neoforge
+          java: 21
+          headlessmc-command: --jvm "-Dneoforge.enableGameTest=true -Dneoforge.enabledGameTestNamespaces=ars_arche -DMcRuntimeGameTestMinExpectedGameTests=2"

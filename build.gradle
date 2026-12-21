@@ -120,10 +120,17 @@ neoForge {
 // "optional", meaning it will not be pulled by dependents of this mod.
 configurations {
     runtimeClasspath.extendsFrom localRuntime
+    // Mods a real client needs besides ours, for the mc-runtime-test CI job.
+    clientTestMods { transitive = false }
 }
 
 dependencies {
     implementation "com.hollingsworth.ars_nouveau:ars_nouveau-${minecraft_version}:${ars_nouveau_version}"
+
+    // Ars Nouveau's required mods (see its neoforge.mods.toml), versions from its POM.
+    clientTestMods "com.hollingsworth.ars_nouveau:ars_nouveau-${minecraft_version}:${ars_nouveau_version}"
+    clientTestMods "top.theillusivec4.curios:curios-neoforge:${curios_version}"
+    clientTestMods "software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
 
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
@@ -184,6 +191,13 @@ publishing {
             url "file://${project.projectDir}/repo"
         }
     }
+}
+
+// Collects our jar and the mods it needs for mc-runtime-test; CI copies them to run/mods (not done locally, runClient also loads run/mods).
+tasks.register('stageClientTestMods', Copy) {
+    from tasks.named('jar')
+    from configurations.clientTestMods
+    into layout.buildDirectory.dir('clientTestMods')
 }
 
 tasks.withType(JavaCompile).configureEach {
