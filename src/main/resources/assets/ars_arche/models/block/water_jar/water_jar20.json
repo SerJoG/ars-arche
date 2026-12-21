@@ -1,0 +1,7 @@
+{
+  "parent": "ars_nouveau:block/source_jar/source_jar20",
+  "textures": {
+    "0": "ars_arche:block/water_source_still",
+    "particle": "ars_arche:block/water_source_still"
+  }
+}
