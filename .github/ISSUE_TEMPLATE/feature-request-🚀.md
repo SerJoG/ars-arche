@@ -26,6 +26,8 @@ assignees: SerJoG
 * **Target System:**
 * **Source System:**
 * **Version:**
+* **Element:** (water, fire, wind, earth, lightning, light, darkness, or none)
+* **Parent issue:** #
 
 ---
 

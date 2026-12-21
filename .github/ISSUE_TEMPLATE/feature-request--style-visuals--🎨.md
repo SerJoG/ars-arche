@@ -29,7 +29,9 @@ assignees: SerJoG
 ### 🔗 Resources & References
 - **Target System:** (e.g., Decorative Blocks, Entity Models, GUI)
 - **Model Format:** (e.g., Java Blockbench, Bedrock/GeckoLib, JSON)
-- **Version:** 
+- **Version:**
+- **Element:** (water, fire, wind, earth, lightning, light, darkness, or none)
+- **Parent issue:** #
 
 ---
 

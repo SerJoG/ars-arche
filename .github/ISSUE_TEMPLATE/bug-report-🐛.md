@@ -28,7 +28,7 @@ assignees: SerJoG
 
 ### 🔗 Resources & References
 - **Impacted System:** (e.g., Rendering, Tile Entity, Networking)
-- **Environment:** (e.g., Forge 1.20.1, Dedicated Server)
+- **Environment:** (e.g., NeoForge 21.1 / MC 1.21.1, Ars Nouveau 5.14, Dedicated Server)
 - **Logs/Screenshots:** [Link to Pastebin/Gist for logs or upload images]
 
 ---
