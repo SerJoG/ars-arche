@@ -1,0 +1,96 @@
+# Generates an element block with its own model (e.g. the Fire Sourcelink brazier): one 128x128 texture sheet where
+# every face has its own area, painted with the shared Ars-style painters (paint.py), plus the block model,
+# blockstate and item model. Parts with an external texture (e.g. an animated liquid) aren't painted.
+# Usage: gen_model.py <design> <assets/ars_arche>
+import json, os, sys
+DESIGN, A = sys.argv[1], sys.argv[2]
+SIZE = 128
+UV = 16 / SIZE  # model UV units per texel
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from paint import PAINTERS, write_png
+
+DESIGNS = {
+    # Brazier: foot and stem, a wide bowl with a gold rim, a lava pool with a fountain and droplets, four curling claws.
+    'fire_sourcelink': {
+        'textures': {'core': 'ars_arche:block/fire_source_still'},
+        'parts': [  # (from, to, painter or '#texture')
+            ([3, 0, 3], [13, 2, 13], 'purple'),          # foot
+            ([3.5, 2, 3.5], [12.5, 2.5, 12.5], 'gold'),  # foot trim
+            ([5.5, 2.5, 5.5], [10.5, 6.5, 10.5], 'purple'), # stem
+            ([2, 6.5, 2], [14, 7.5, 14], 'gold'),        # bowl bottom
+            ([1.5, 7.5, 1.5], [14.5, 11, 2.5], 'purple'),   # bowl walls
+            ([1.5, 7.5, 13.5], [14.5, 11, 14.5], 'purple'),
+            ([1.5, 7.5, 2.5], [2.5, 11, 13.5], 'purple'),
+            ([13.5, 7.5, 2.5], [14.5, 11, 13.5], 'purple'),
+            ([1, 11, 1], [15, 12, 2], 'gold'),           # rim
+            ([1, 11, 14], [15, 12, 15], 'gold'),
+            ([1, 11, 2], [2, 12, 14], 'gold'),
+            ([14, 11, 2], [15, 12, 14], 'gold'),
+            ([2.5, 7.5, 2.5], [13.5, 10.5, 13.5], '#core'),  # lava pool
+            ([5, 10.5, 5], [11, 12.5, 11], '#core'),         # fountain: plume, column, tip
+            ([6.5, 12.5, 6.5], [9.5, 15, 9.5], '#core'),
+            ([7.25, 15, 7.25], [8.75, 17.5, 8.75], '#core'),
+            ([4, 12, 7.5], [5, 13, 8.5], '#core'),           # droplets
+            ([11, 13, 7.5], [12, 14, 8.5], '#core'),
+            ([7.5, 13.5, 4], [8.5, 14.5, 5], '#core'),
+            ([7.5, 12.5, 11], [8.5, 13.5, 12], '#core'),
+            # claws: three steps curling in toward the fire
+            ([1, 12, 1], [2.5, 14, 2.5], 'gold'),
+            ([1.5, 14, 1.5], [3, 15.5, 3], 'gold'),
+            ([2, 15.5, 2], [3.5, 16.5, 3.5], 'gold'),
+            ([13.5, 12, 1], [15, 14, 2.5], 'gold'),
+            ([13, 14, 1.5], [14.5, 15.5, 3], 'gold'),
+            ([12.5, 15.5, 2], [14, 16.5, 3.5], 'gold'),
+            ([1, 12, 13.5], [2.5, 14, 15], 'gold'),
+            ([1.5, 14, 13], [3, 15.5, 14.5], 'gold'),
+            ([2, 15.5, 12.5], [3.5, 16.5, 14], 'gold'),
+            ([13.5, 12, 13.5], [15, 14, 15], 'gold'),
+            ([13, 14, 13], [14.5, 15.5, 14.5], 'gold'),
+            ([12.5, 15.5, 12.5], [14, 16.5, 14], 'gold'),
+        ],
+    },
+}
+
+def face_dims(frm, to, face):
+    dx, dy, dz = (to[i] - frm[i] for i in range(3))
+    return {'north': (dx, dy), 'south': (dx, dy), 'east': (dz, dy), 'west': (dz, dy), 'up': (dx, dz), 'down': (dx, dz)}[face]
+
+design = DESIGNS[DESIGN]
+sheet = [[(0, 0, 0, 0)] * SIZE for _ in range(SIZE)]
+cx = cy = row_h = 0
+elements = []
+for frm, to, mat in design['parts']:
+    faces = {}
+    for face in ('up', 'north', 'east', 'south', 'west', 'down'):
+        if mat.startswith('#'):
+            # Explicit UVs so stacked parts (e.g. a fountain reaching above the block) continue the texture
+            # instead of being cut off at y=16: v runs from TOP down, u follows x or z.
+            TOP = 18
+            if face in ('up', 'down'):
+                uv = [frm[0], frm[2], to[0], to[2]]
+            else:
+                a0, a1 = (frm[0], to[0]) if face in ('north', 'south') else (frm[2], to[2])
+                uv = [a0, max(0, TOP - to[1]), a1, min(16, TOP - frm[1])]
+            faces[face] = {'texture': mat, 'uv': uv}
+            continue
+        fw, fh = face_dims(frm, to, face)
+        w, h = max(1, round(fw)), max(1, round(fh))
+        if cx + w > SIZE: cx, cy, row_h = 0, cy + row_h, 0
+        assert cy + h <= SIZE, 'texture sheet full'
+        for y in range(h):
+            for x in range(w):
+                sheet[cy + y][cx + x] = PAINTERS[mat](x, y, w, h, face)
+        faces[face] = {'texture': '#sheet', 'uv': [cx * UV, cy * UV, (cx + w) * UV, (cy + h) * UV]}
+        cx += w; row_h = max(row_h, h)
+    elements.append({'from': frm, 'to': to, 'faces': faces})
+
+os.makedirs(os.path.join(A, 'textures/block'), exist_ok=True)
+write_png(os.path.join(A, f'textures/block/{DESIGN}.png'), sheet)
+textures = {'sheet': f'ars_arche:block/{DESIGN}', 'particle': f'ars_arche:block/{DESIGN}', **design['textures']}
+model = {'parent': 'minecraft:block/block', 'render_type': 'minecraft:cutout', 'texture_size': [SIZE, SIZE], 'textures': textures, 'elements': elements}
+for path, data in ((f'models/block/{DESIGN}.json', model),
+                   (f'blockstates/{DESIGN}.json', {'variants': {'': {'model': f'ars_arche:block/{DESIGN}'}}}),
+                   (f'models/item/{DESIGN}.json', {'parent': f'ars_arche:block/{DESIGN}'})):
+    os.makedirs(os.path.dirname(os.path.join(A, path)), exist_ok=True)
+    open(os.path.join(A, path), 'w').write(json.dumps(data, indent=2) + '\n')
+print('ok', cy + row_h, 'rows used')

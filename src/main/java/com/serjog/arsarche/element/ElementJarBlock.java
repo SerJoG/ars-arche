@@ -34,7 +34,7 @@ public class ElementJarBlock extends BaseEntityBlock {
     /** Fresh per jar, since the light depends on the element. */
     public static BlockBehaviour.Properties properties(Element element) {
         return BlockBehaviour.Properties.of().sound(SoundType.STONE).strength(2.0f, 6.0f).noOcclusion()
-                .lightLevel(state -> state.getValue(FILL) * element.jarLight() / 11);
+                .lightLevel(state -> state.getValue(FILL) * element.light() / 11);
     }
     public static final IntegerProperty FILL = IntegerProperty.create("fill", 0, 11);
 

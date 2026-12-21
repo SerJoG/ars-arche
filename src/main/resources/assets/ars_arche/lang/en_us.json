@@ -10,5 +10,6 @@
   "itemGroup.ars_arche": "Ars Arche",
   "block.ars_arche.creative_water_jar": "Creative Water Jar",
   "block.ars_arche.creative_fire_jar": "Creative Fire Jar",
-  "ars_arche.jar.creative": "Infinite Source"
+  "ars_arche.jar.creative": "Infinite Source",
+  "block.ars_arche.fire_sourcelink": "Fire Sourcelink"
 }

@@ -10,6 +10,7 @@ tools/assets/generate.sh   # regenerate everything; `git status` should then sho
 |---|---|
 | `paint.py` | Shared Ars-style painters and palettes (used by the others) |
 | `gen_jar.py` | An element's jar texture sheet + 12 fill-level models (one design per element) |
+| `gen_model.py` | An element block with its own model (e.g. the Fire Sourcelink brazier): sheet, model, blockstate, item model |
 | `gen_sourcelink.py` | A sourcelink texture on an Ars sourcelink model's UV layout (`<pillar painter>` = element) |
 | `gen_liquid.py` | An element's animated liquid inside its jar |
 | `gen_glyph.py` | Water Siphon glyph icon on `glyph_frame_component.png` |

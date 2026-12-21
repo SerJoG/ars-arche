@@ -32,7 +32,7 @@ public class JarGameTest {
             helper.assertBlockProperty(pos, ElementJarBlock.FILL, 2);
             helper.assertValueEqual(jar.addSource(20000), ElementJarBlockEntity.CAPACITY - 1500, name + " added past capacity");
             helper.assertBlockProperty(pos, ElementJarBlock.FILL, 11);
-            helper.assertValueEqual(helper.getBlockState(pos).getLightEmission(), jarBlocks.block().get().element.jarLight(), name + " light when full");
+            helper.assertValueEqual(helper.getBlockState(pos).getLightEmission(), jarBlocks.block().get().element.light(), name + " light when full");
             helper.assertValueEqual(jar.addSource(-20000), -ElementJarBlockEntity.CAPACITY, name + " removed past empty");
             helper.assertBlockProperty(pos, ElementJarBlock.FILL, 0);
             helper.assertValueEqual(helper.getBlockState(pos).getLightEmission(), 0, name + " light when empty");
@@ -84,7 +84,7 @@ public class JarGameTest {
             helper.assertValueEqual(jar.addSource(50000), 50000, name + " takes any amount");
             helper.assertValueEqual(jar.getSource(), ElementJarBlockEntity.CAPACITY, name + " stays full");
             helper.assertBlockProperty(pos, ElementJarBlock.FILL, 11);
-            helper.assertValueEqual(helper.getBlockState(pos).getLightEmission(), jar.element.jarLight(), name + " light");
+            helper.assertValueEqual(helper.getBlockState(pos).getLightEmission(), jar.element.light(), name + " light");
         }
         helper.succeed();
     }

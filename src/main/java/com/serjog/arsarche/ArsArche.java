@@ -76,7 +76,7 @@ public class ArsArche {
     public static SourcelinkBlocks registerSourcelink(Element element) {
         String id = element.id() + "_sourcelink";
         DeferredHolder<BlockEntityType<?>, BlockEntityType<ElementSourcelinkBlockEntity>> entity = DeferredHolder.create(Registries.BLOCK_ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MODID, id));
-        DeferredBlock<ElementSourcelinkBlock> block = BLOCKS.registerBlock(id, p -> new ElementSourcelinkBlock(element, entity, p), ElementSourcelinkBlock.PROPERTIES);
+        DeferredBlock<ElementSourcelinkBlock> block = BLOCKS.registerBlock(id, p -> new ElementSourcelinkBlock(element, entity, p), ElementSourcelinkBlock.properties(element));
         BLOCK_ENTITIES.register(id, () -> BlockEntityType.Builder.of(ElementSourcelinkBlockEntity::new, block.get()).build(null));
         ITEMS.registerSimpleBlockItem(block);
         return new SourcelinkBlocks(block, entity);

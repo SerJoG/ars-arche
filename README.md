@@ -9,6 +9,7 @@ An [Ars Nouveau](https://github.com/baileyholl/Ars-Nouveau) addon for NeoForge 1
 
 **Fire** (in progress):
 - **Fire Jar**: stores Fire Source.
+- **Fire Sourcelink**: a brazier that makes Fire Source from still lava nearby and keeps the lava; glows like a lantern.
 
 Every element also has a **Creative Jar** (always full, gives and takes any amount). Everything is in the **Ars Arche** creative tab.
 
@@ -30,7 +31,7 @@ The glyphs' mana cost and tier are in Ars Nouveau's own glyph config.
 
 ### Tags
 
-`ars_arche:<element>_sources` (block tags): blocks that feed that element's sourcelink and siphon glyph. `ars_arche:water_sources` contains `minecraft:water`. A fluid counts only as a full source block, never flowing.
+`ars_arche:<element>_sources` (block tags): blocks that feed that element's sourcelink and siphon glyph. `ars_arche:water_sources` contains `minecraft:water`, `ars_arche:fire_sources` contains `minecraft:lava`. A fluid counts only as a full source block, never flowing.
 
 ```js
 // kubejs/server_scripts/water_sources.js

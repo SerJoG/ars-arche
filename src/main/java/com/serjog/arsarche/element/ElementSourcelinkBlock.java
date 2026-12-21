@@ -5,6 +5,7 @@ import java.util.function.Supplier;
 import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.RenderShape;
@@ -14,10 +15,14 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class ElementSourcelinkBlock extends BaseEntityBlock {
-    public static final BlockBehaviour.Properties PROPERTIES = BlockBehaviour.Properties.of()
-            .sound(SoundType.STONE).strength(2.0f, 6.0f).noOcclusion();
+    /** Fresh per sourcelink, since the light depends on the element. */
+    public static BlockBehaviour.Properties properties(Element element) {
+        return BlockBehaviour.Properties.of().sound(SoundType.STONE).strength(2.0f, 6.0f).noOcclusion().lightLevel(state -> element.light());
+    }
 
     public final Element element;
     final Supplier<BlockEntityType<ElementSourcelinkBlockEntity>> entityType;
@@ -41,6 +46,11 @@ public class ElementSourcelinkBlock extends BaseEntityBlock {
     @Override
     protected RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
+    }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return element.sourcelinkShape();
     }
 
     @Override

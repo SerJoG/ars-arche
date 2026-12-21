@@ -14,6 +14,9 @@ public final class Elements {
     public static final Element WATER = new Element("water", "Water", "water", SpellSchools.ELEMENTAL_WATER, new ParticleColor(40, 130, 255),
             // Glass flask: base, body, neck and stopper of models/block/water_jar.
             Shapes.or(Block.box(2, 0, 2, 14, 2, 14), Block.box(3, 2, 3, 13, 11.5, 13), Block.box(6, 11.5, 6, 10, 15.5, 10)),
+            // Ars sourcelink shape (its model is reused): base, pillar and an arm on each side.
+            Shapes.or(Block.box(4, 0, 4, 12, 6, 12), Block.box(6, 6, 6, 10, 16, 10),
+                    Block.box(7, 0, 0, 9, 14, 6), Block.box(7, 0, 10, 9, 14, 16), Block.box(0, 0, 7, 6, 14, 9), Block.box(10, 0, 7, 16, 14, 9)),
             0, ArsArcheConfig.element("water", 50, 100, 3));
     public static final ArsArche.JarBlocks WATER_JAR = ArsArche.registerJar(WATER);
     public static final ArsArche.JarBlocks CREATIVE_WATER_JAR = ArsArche.registerCreativeJar(WATER);
@@ -21,12 +24,17 @@ public final class Elements {
     public static final EffectSiphon WATER_SIPHON = new EffectSiphon(WATER);
 
     public static final Element FIRE = new Element("fire", "Fire", "lava", SpellSchools.ELEMENTAL_FIRE, new ParticleColor(218, 55, 33),
-            // Lantern: base, cage with corner posts, tiered cap and handle of models/block/fire_jar; glows like a lantern when full.
+            // Lantern: base, cage with corner posts, tiered cap and handle of models/block/fire_jar; glows like a lantern when full; so does the brazier sourcelink.
             Shapes.or(Block.box(4, 0, 4, 12, 1, 12), Block.box(4.5, 1, 4.5, 11.5, 10, 11.5), Block.box(4, 10, 4, 12, 11, 12),
                     Block.box(5, 11, 5, 11, 12, 11), Block.box(6, 12, 6, 10, 13, 10), Block.box(6.5, 13, 7.5, 9.5, 16, 8.5)),
+            // Brazier of models/block/fire_sourcelink: foot, stem, bowl with rim, fountain and claws (cut at the block top).
+            Shapes.or(Block.box(3, 0, 3, 13, 2.5, 13), Block.box(5.5, 2.5, 5.5, 10.5, 6.5, 10.5), Block.box(1, 6.5, 1, 15, 12, 15),
+                    Block.box(5, 12, 5, 11, 16, 11),
+                    Block.box(1, 12, 1, 3.5, 16, 3.5), Block.box(12.5, 12, 1, 15, 16, 3.5), Block.box(1, 12, 12.5, 3.5, 16, 15), Block.box(12.5, 12, 12.5, 15, 16, 15)),
             15, ArsArcheConfig.element("fire", 50, 100, 3));
     public static final ArsArche.JarBlocks FIRE_JAR = ArsArche.registerJar(FIRE);
     public static final ArsArche.JarBlocks CREATIVE_FIRE_JAR = ArsArche.registerCreativeJar(FIRE);
+    public static final ArsArche.SourcelinkBlocks FIRE_SOURCELINK = ArsArche.registerSourcelink(FIRE);
 
     /** Every glyph of the mod, for the creative tab. */
     public static final java.util.List<EffectSiphon> GLYPHS = java.util.List.of(WATER_SIPHON);
