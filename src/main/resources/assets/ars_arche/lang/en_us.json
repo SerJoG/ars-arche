@@ -18,5 +18,9 @@
   "ars_nouveau.augment_desc.glyph_fire_siphon_glyph_pierce": "Siphons deeper into the lava.",
   "block.ars_arche.earth_jar": "Earth Jar",
   "block.ars_arche.creative_earth_jar": "Creative Earth Jar",
-  "block.ars_arche.earth_sourcelink": "Earth Sourcelink"
+  "block.ars_arche.earth_sourcelink": "Earth Sourcelink",
+  "ars_arche.glyph_name.glyph_earth_siphon": "Earth Siphon",
+  "ars_arche.glyph_desc.glyph_earth_siphon": "Draws Earth Source from the ground into nearby Earth Jars, one step at a time: grass becomes dirt, dirt becomes coarse dirt. Coarse dirt gives nothing, and nothing changes without a jar in range.",
+  "ars_nouveau.augment_desc.glyph_earth_siphon_glyph_aoe": "Siphons a wider area of ground.",
+  "ars_nouveau.augment_desc.glyph_earth_siphon_glyph_pierce": "Siphons deeper into the ground."
 }

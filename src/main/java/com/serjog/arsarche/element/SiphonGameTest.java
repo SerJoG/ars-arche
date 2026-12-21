@@ -9,6 +9,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -41,13 +42,46 @@ public class SiphonGameTest {
     }
 
     @GameTest(template = "platform")
+    public static void earthDegradesGrassToDirtToCoarseDirt(GameTestHelper helper) {
+        helper.setBlock(JAR, Elements.EARTH_JAR.block().get());
+        helper.setBlock(SOURCE, Blocks.GRASS_BLOCK);
+        int perUse = Elements.EARTH.config().siphonPerUse().getAsInt();
+        BlockPos at = helper.absolutePos(SOURCE);
+
+        helper.assertValueEqual(Elements.EARTH_SIPHON.siphon(helper.getLevel(), at), perUse, "grass");
+        helper.assertBlockPresent(Blocks.DIRT, SOURCE);
+        helper.assertValueEqual(Elements.EARTH_SIPHON.siphon(helper.getLevel(), at), perUse, "dirt");
+        helper.assertBlockPresent(Blocks.COARSE_DIRT, SOURCE);
+        helper.assertValueEqual(Elements.EARTH_SIPHON.siphon(helper.getLevel(), at), 0, "coarse dirt gives nothing");
+        helper.assertValueEqual(helper.<ElementJarBlockEntity>getBlockEntity(JAR).getSource(), 2 * perUse, "jar");
+        helper.succeed();
+    }
+
+    @GameTest(template = "platform")
+    public static void earthNoJarKeepsTheGrass(GameTestHelper helper) {
+        helper.setBlock(SOURCE, Blocks.GRASS_BLOCK);
+        helper.assertValueEqual(Elements.EARTH_SIPHON.siphon(helper.getLevel(), helper.absolutePos(SOURCE)), 0, "given");
+        helper.assertBlockPresent(Blocks.GRASS_BLOCK, SOURCE);
+        helper.succeed();
+    }
+
+    @GameTest(template = "platform")
     public static void waterIgnoresFlowingWaterAndLava(GameTestHelper helper) {
-        ignores(helper, Elements.WATER_SIPHON, Elements.WATER_JAR, Blocks.WATER, Blocks.LAVA);
+        ignores(helper, Elements.WATER_SIPHON, Elements.WATER_JAR, flowing(Blocks.WATER), Blocks.LAVA.defaultBlockState());
     }
 
     @GameTest(template = "platform")
     public static void fireIgnoresFlowingLavaAndWater(GameTestHelper helper) {
-        ignores(helper, Elements.FIRE_SIPHON, Elements.FIRE_JAR, Blocks.LAVA, Blocks.WATER);
+        ignores(helper, Elements.FIRE_SIPHON, Elements.FIRE_JAR, flowing(Blocks.LAVA), Blocks.WATER.defaultBlockState());
+    }
+
+    @GameTest(template = "platform")
+    public static void earthIgnoresCoarseDirtAndWater(GameTestHelper helper) {
+        ignores(helper, Elements.EARTH_SIPHON, Elements.EARTH_JAR, Blocks.COARSE_DIRT.defaultBlockState(), Blocks.WATER.defaultBlockState());
+    }
+
+    private static BlockState flowing(Block fluid) {
+        return fluid.defaultBlockState().setValue(LiquidBlock.LEVEL, 1);
     }
 
     private static void drainsOnLastUse(GameTestHelper helper, EffectSiphon siphon, ArsArche.JarBlocks jarBlocks, Block source) {
@@ -77,13 +111,13 @@ public class SiphonGameTest {
         helper.succeed();
     }
 
-    /** Flowing own fluid and the other element's fluid give nothing. */
-    private static void ignores(GameTestHelper helper, EffectSiphon siphon, ArsArche.JarBlocks jarBlocks, Block ownFluid, Block otherFluid) {
+    /** Blocks the glyph must not take (e.g. flowing fluid, another element's source) give nothing. */
+    private static void ignores(GameTestHelper helper, EffectSiphon siphon, ArsArche.JarBlocks jarBlocks, BlockState first, BlockState second) {
         helper.setBlock(JAR, jarBlocks.block().get());
-        helper.setBlock(SOURCE, ownFluid.defaultBlockState().setValue(LiquidBlock.LEVEL, 1));
-        helper.setBlock(OTHER, otherFluid);
-        helper.assertValueEqual(siphon.siphon(helper.getLevel(), helper.absolutePos(SOURCE)), 0, "flowing");
-        helper.assertValueEqual(siphon.siphon(helper.getLevel(), helper.absolutePos(OTHER)), 0, "other element's fluid");
+        helper.setBlock(SOURCE, first);
+        helper.setBlock(OTHER, second);
+        helper.assertValueEqual(siphon.siphon(helper.getLevel(), helper.absolutePos(SOURCE)), 0, "first block");
+        helper.assertValueEqual(siphon.siphon(helper.getLevel(), helper.absolutePos(OTHER)), 0, "second block");
         helper.succeed();
     }
 }

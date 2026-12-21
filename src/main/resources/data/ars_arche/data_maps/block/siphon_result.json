@@ -1,6 +1,8 @@
 {
   "values": {
     "minecraft:water": { "element": "water", "result": "minecraft:air", "uses": 3 },
-    "minecraft:lava": { "element": "fire", "result": "minecraft:air", "uses": 3 }
+    "minecraft:lava": { "element": "fire", "result": "minecraft:air", "uses": 3 },
+    "minecraft:grass_block": { "element": "earth", "result": "minecraft:dirt" },
+    "minecraft:dirt": { "element": "earth", "result": "minecraft:coarse_dirt" }
   }
 }

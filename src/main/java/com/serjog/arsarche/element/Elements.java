@@ -49,9 +49,10 @@ public final class Elements {
     public static final ArsArche.JarBlocks EARTH_JAR = ArsArche.registerJar(EARTH);
     public static final ArsArche.JarBlocks CREATIVE_EARTH_JAR = ArsArche.registerCreativeJar(EARTH);
     public static final ArsArche.SourcelinkBlocks EARTH_SOURCELINK = ArsArche.registerSourcelink(EARTH);
+    public static final EffectSiphon EARTH_SIPHON = new EffectSiphon(EARTH);
 
     /** Every glyph of the mod, for the creative tab. */
-    public static final java.util.List<EffectSiphon> GLYPHS = java.util.List.of(WATER_SIPHON, FIRE_SIPHON);
+    public static final java.util.List<EffectSiphon> GLYPHS = java.util.List.of(WATER_SIPHON, FIRE_SIPHON, EARTH_SIPHON);
 
     private Elements() {}
 }

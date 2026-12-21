@@ -32,6 +32,19 @@ SYMBOLS = {
         "..kmllllk.",
         "...kkkkk..",
     ], {'k': (114, 3, 50), 'm': (191, 19, 40), 'l': (235, 137, 95), 'o': (255, 248, 209)}),
+    'earth': ([  # moss-capped boulder; k=outline, g=moss, l=light moss, s=stone, d=dark stone (Ars earth essence greens)
+        "..........",
+        "...kkkk...",
+        "..kglggk..",
+        ".kgllgggk.",
+        ".kggggggk.",
+        "kssgsgsssk",
+        "ksssssssdk",
+        "ksssdsssdk",
+        "kdsssssddk",
+        ".kddddddk.",
+        "..kkkkkk..",
+    ], {'k': (8, 90, 58), 'g': (23, 171, 50), 'l': (122, 229, 76), 's': (120, 112, 104), 'd': (84, 78, 72)}),
 }
 element, out = sys.argv[1], sys.argv[2]
 img = [list(r) for r in read(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'glyph_frame_component.png'))]
