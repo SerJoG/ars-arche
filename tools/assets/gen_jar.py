@@ -1,10 +1,8 @@
-# Generates an element's jar: one 64x64 texture sheet where every face has its own area, painted with the shared
+# Generates an element's jar: one texture sheet (64x64 unless the design needs more) where every face has its own area, painted with the shared
 # Ars-style painters (paint.py), plus 12 fill-level block models. Each element has its own design below.
 # Usage: gen_jar.py <element> <assets/ars_arche>
 import json, os, sys
 ELEMENT, A = sys.argv[1], sys.argv[2]
-SIZE = 64
-UV = 16 / SIZE  # model UV units per texel
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from paint import PAINTERS, write_png
@@ -41,8 +39,33 @@ DESIGNS = {
         ],
         'liquid': ([5.5, 5.5], [10.5, 10.5], 1, 9.5),
     },
+    # Hourglass: purple plates held by two gold side rods, two glass bulbs joined by a neck; Earth Source builds up in
+    # the lower bulb, with a thin trickle through the neck while it isn't full. Gold rims face the glass.
+    'earth': {
+        'parts': [
+            ([2.5, 0, 2.5], [13.5, 1.5, 13.5], 'purple'),  # bottom plate
+            ([3, 1.5, 3], [13, 2, 13], 'gold'),            # bottom rim
+            ([3.5, 2, 3.5], [12.5, 7, 12.5], 'glass'),     # lower bulb
+            ([5, 7, 5], [11, 8, 11], 'glass'),             # taper
+            ([7, 8, 7], [9, 9, 9], 'glass'),               # neck
+            ([5, 9, 5], [11, 10, 11], 'glass'),            # taper
+            ([3.5, 10, 3.5], [12.5, 13, 12.5], 'glass'),   # upper bulb
+            ([3, 13, 3], [13, 13.5, 13], 'gold'),          # top rim
+            ([2.5, 13.5, 2.5], [13.5, 15, 13.5], 'purple'),# top plate
+            ([1.5, 0.5, 7], [2.5, 14, 9], 'gold'),         # side rods
+            ([13.5, 0.5, 7], [14.5, 14, 9], 'gold'),
+        ],
+        'liquid': ([4, 4], [12, 12], 2, 7),
+        'trickle': ([7.5, 7.5], [8.5, 8.5], 13),         # stream from the upper bulb, shown while not full
+        # Creative jar: everything filled, not just the lower bulb.
+        'creative_liquid': [([4, 2, 4], [12, 7, 12]), ([5.5, 7, 5.5], [10.5, 8, 10.5]), ([7.5, 8, 7.5], [8.5, 9, 8.5]),
+                            ([5.5, 9, 5.5], [10.5, 10, 10.5]), ([4, 10, 4], [12, 13, 12])],
+        'size': 128,
+    },
 }
 PARTS = DESIGNS[ELEMENT]['parts']
+SIZE = DESIGNS[ELEMENT].get('size', 64)  # texture sheet size; big designs need more room
+UV = 16 / SIZE  # model UV units per texel
 def face_dims(frm, to, face):
     dx, dy, dz = (to[i] - frm[i] for i in range(3))
     return {'north': (dx, dy), 'south': (dx, dy), 'east': (dz, dy), 'west': (dz, dy), 'up': (dx, dz), 'down': (dx, dz)}[face]
@@ -79,7 +102,11 @@ names = ['0', '_sliver'] + [str(i) for i in range(10, 101, 10)]
 for level, name in enumerate(names):
     els = list(elements)
     if level > 0:
-        els.insert(2, liquid(BOTTOM + 0.5 if level == 1 else BOTTOM + (FULL - BOTTOM) * (level - 1) / 10))
+        top = BOTTOM + 0.5 if level == 1 else BOTTOM + (FULL - BOTTOM) * (level - 1) / 10
+        els.insert(2, liquid(top))
+        if 'trickle' in DESIGNS[ELEMENT] and level < len(names) - 1:
+            (tx0, tz0), (tx1, tz1), ttop = DESIGNS[ELEMENT]['trickle']
+            els.insert(3, {'from': [tx0, top, tz0], 'to': [tx1, ttop, tz1], 'faces': {f: {'texture': '#liquid'} for f in ('north', 'south', 'east', 'west', 'up', 'down')}})
     model = {'parent': 'minecraft:block/block', 'render_type': 'minecraft:cutout', 'texture_size': [SIZE, SIZE], 'textures': textures, 'elements': els}
     open(os.path.join(M, f'{ELEMENT}_jar{name}.json'), 'w').write(json.dumps(model, indent=2) + '\n')
 # Blockstate (fill=0..11 -> the models above) and item model (the empty jar).
@@ -88,8 +115,16 @@ open(os.path.join(A, f'blockstates/{ELEMENT}_jar.json'), 'w').write(json.dumps(
     {'variants': {f'fill={i}': {'model': f'ars_arche:block/{ELEMENT}_jar/{ELEMENT}_jar{n}'} for i, n in enumerate(names)}}, indent=2) + '\n')
 os.makedirs(os.path.join(A, 'models/item'), exist_ok=True)
 open(os.path.join(A, f'models/item/{ELEMENT}_jar.json'), 'w').write(json.dumps({'parent': f'ars_arche:block/{ELEMENT}_jar/{ELEMENT}_jar0'}, indent=2) + '\n')
-# Creative jar: always full, so every state and the item use the full model.
+# Creative jar: always full, so every state and the item use the full model, or a completely filled one if the design
+# has its own (e.g. the hourglass, whose "full" only fills the lower bulb).
 full = f'ars_arche:block/{ELEMENT}_jar/{ELEMENT}_jar100'
+if 'creative_liquid' in DESIGNS[ELEMENT]:
+    els = list(elements)
+    for i, (frm, to) in enumerate(DESIGNS[ELEMENT]['creative_liquid']):
+        els.insert(2 + i, {'from': frm, 'to': to, 'faces': {f: {'texture': '#liquid'} for f in ('north', 'south', 'east', 'west', 'up', 'down')}})
+    model = {'parent': 'minecraft:block/block', 'render_type': 'minecraft:cutout', 'texture_size': [SIZE, SIZE], 'textures': textures, 'elements': els}
+    open(os.path.join(M, f'creative_{ELEMENT}_jar.json'), 'w').write(json.dumps(model, indent=2) + '\n')
+    full = f'ars_arche:block/{ELEMENT}_jar/creative_{ELEMENT}_jar'
 open(os.path.join(A, f'blockstates/creative_{ELEMENT}_jar.json'), 'w').write(json.dumps(
     {'variants': {f'fill={i}': {'model': full} for i in range(len(names))}}, indent=2) + '\n')
 open(os.path.join(A, f'models/item/creative_{ELEMENT}_jar.json'), 'w').write(json.dumps({'parent': full}, indent=2) + '\n')

@@ -15,5 +15,7 @@
   "ars_arche.glyph_name.glyph_fire_siphon": "Fire Siphon",
   "ars_arche.glyph_desc.glyph_fire_siphon": "Turns still lava into Fire Source for nearby Fire Jars. Each lava block lasts 3 uses. Flowing lava and other fluids give nothing, and nothing is used without a jar in range.",
   "ars_nouveau.augment_desc.glyph_fire_siphon_glyph_aoe": "Siphons a wider area of lava.",
-  "ars_nouveau.augment_desc.glyph_fire_siphon_glyph_pierce": "Siphons deeper into the lava."
+  "ars_nouveau.augment_desc.glyph_fire_siphon_glyph_pierce": "Siphons deeper into the lava.",
+  "block.ars_arche.earth_jar": "Earth Jar",
+  "block.ars_arche.creative_earth_jar": "Creative Earth Jar"
 }

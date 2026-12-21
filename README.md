@@ -12,6 +12,9 @@ An [Ars Nouveau](https://github.com/baileyholl/Ars-Nouveau) addon for NeoForge 1
 - **Fire Sourcelink**: a brazier that makes Fire Source from still lava nearby and keeps the lava; glows like a lantern.
 - **Fire Siphon** glyph: turns still lava into Fire Source; a lava block is drained after 3 uses.
 
+**Earth** (in progress):
+- **Earth Jar**: stores Earth Source.
+
 Every element also has a **Creative Jar** (always full, gives and takes any amount). Everything is in the **Ars Arche** creative tab.
 
 ## For modpacks

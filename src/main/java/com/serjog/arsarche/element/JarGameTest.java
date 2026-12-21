@@ -18,7 +18,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder(ArsArche.MODID)
 @PrefixGameTestTemplate(false)
 public class JarGameTest {
-    private static final List<ArsArche.JarBlocks> JARS = List.of(Elements.WATER_JAR, Elements.FIRE_JAR);
+    private static final List<ArsArche.JarBlocks> JARS = List.of(Elements.WATER_JAR, Elements.FIRE_JAR, Elements.EARTH_JAR);
 
     @GameTest(template = "empty")
     public static void fillsClampsAndShowsLevel(GameTestHelper helper) {
@@ -75,7 +75,7 @@ public class JarGameTest {
     @GameTest(template = "empty")
     public static void creativeJarsStayFull(GameTestHelper helper) {
         BlockPos pos = new BlockPos(1, 1, 1);
-        for (ArsArche.JarBlocks jarBlocks : List.of(Elements.CREATIVE_WATER_JAR, Elements.CREATIVE_FIRE_JAR)) {
+        for (ArsArche.JarBlocks jarBlocks : List.of(Elements.CREATIVE_WATER_JAR, Elements.CREATIVE_FIRE_JAR, Elements.CREATIVE_EARTH_JAR)) {
             helper.setBlock(pos, jarBlocks.block().get());
             ElementJarBlockEntity jar = helper.getBlockEntity(pos);
             String name = jarBlocks.block().getId().getPath();

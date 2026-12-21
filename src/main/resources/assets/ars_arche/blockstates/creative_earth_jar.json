@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "fill=0": {
+      "model": "ars_arche:block/earth_jar/creative_earth_jar"
+    },
+    "fill=1": {
+      "model": "ars_arche:block/earth_jar/creative_earth_jar"
+    },
+    "fill=2": {
+      "model": "ars_arche:block/earth_jar/creative_earth_jar"
+    },
+    "fill=3": {
+      "model": "ars_arche:block/earth_jar/creative_earth_jar"
+    },
+    "fill=4": {
+      "model": "ars_arche:block/earth_jar/creative_earth_jar"
+    },
+    "fill=5": {
+      "model": "ars_arche:block/earth_jar/creative_earth_jar"
+    },
+    "fill=6": {
+      "model": "ars_arche:block/earth_jar/creative_earth_jar"
+    },
+    "fill=7": {
+      "model": "ars_arche:block/earth_jar/creative_earth_jar"
+    },
+    "fill=8": {
+      "model": "ars_arche:block/earth_jar/creative_earth_jar"
+    },
+    "fill=9": {
+      "model": "ars_arche:block/earth_jar/creative_earth_jar"
+    },
+    "fill=10": {
+      "model": "ars_arche:block/earth_jar/creative_earth_jar"
+    },
+    "fill=11": {
+      "model": "ars_arche:block/earth_jar/creative_earth_jar"
+    }
+  }
+}
