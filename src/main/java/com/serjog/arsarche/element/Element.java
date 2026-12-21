@@ -14,6 +14,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
@@ -23,8 +24,9 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  * @param name        display name ("Water")
  * @param sourceBlock what the Source is drawn from, for descriptions ("water", "lava")
  * @param color       of its Ars-style particles
+ * @param jarShape    collision/outline shape of its jar, matching the jar's own model
  */
-public record Element(String id, String name, String sourceBlock, SpellSchool school, ParticleColor color, Config config) {
+public record Element(String id, String name, String sourceBlock, SpellSchool school, ParticleColor color, VoxelShape jarShape, Config config) {
 
     /** Balance numbers from config/ars_arche-common.toml. */
     public record Config(ModConfigSpec.IntValue sourcelinkPerBlock, ModConfigSpec.IntValue siphonPerUse, ModConfigSpec.IntValue siphonUsesPerBlock) {}
