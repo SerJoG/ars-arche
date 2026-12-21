@@ -19,11 +19,13 @@ public class ElementJarBlockEntity extends BlockEntity {
     public static final int CAPACITY = 10000;
 
     public final Element element;
+    public final boolean creative;
     private int source;
 
     public ElementJarBlockEntity(BlockPos pos, BlockState state) {
         super(((ElementJarBlock) state.getBlock()).entityType.get(), pos, state);
         this.element = ((ElementJarBlock) state.getBlock()).element;
+        this.creative = ((ElementJarBlock) state.getBlock()).creative;
     }
 
     /** Same 12 steps as Ars's Source Jar: 0 = empty, 1 = a sliver, then one step per 10%. */
@@ -52,11 +54,12 @@ public class ElementJarBlockEntity extends BlockEntity {
     }
 
     public int getSource() {
-        return source;
+        return creative ? CAPACITY : source;
     }
 
-    /** Adds (or with a negative amount, removes) Source within 0..CAPACITY. Returns the amount actually changed. */
+    /** Adds (or with a negative amount, removes) Source within 0..CAPACITY. Returns the amount actually changed; a creative jar takes and gives any amount. */
     public int addSource(int amount) {
+        if (creative) return amount;
         int changed = Math.clamp(amount, -source, CAPACITY - source);
         if (changed != 0) {
             source += changed;
@@ -95,7 +98,7 @@ public class ElementJarBlockEntity extends BlockEntity {
     @Override
     protected void collectImplicitComponents(DataComponentMap.Builder components) {
         super.collectImplicitComponents(components);
-        if (source != 0) {
+        if (source != 0 && !creative) {
             components.set(DataComponentRegistry.BLOCK_FILL_CONTENTS, new BlockFillContents(source));
         }
     }

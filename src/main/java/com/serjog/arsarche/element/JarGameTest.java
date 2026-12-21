@@ -71,4 +71,21 @@ public class JarGameTest {
         helper.assertValueEqual(fire.getSource(), 300, "fire jar");
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void creativeJarsStayFull(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(1, 1, 1);
+        for (ArsArche.JarBlocks jarBlocks : List.of(Elements.CREATIVE_WATER_JAR, Elements.CREATIVE_FIRE_JAR)) {
+            helper.setBlock(pos, jarBlocks.block().get());
+            ElementJarBlockEntity jar = helper.getBlockEntity(pos);
+            String name = jarBlocks.block().getId().getPath();
+
+            helper.assertValueEqual(jar.addSource(-50000), -50000, name + " gives any amount");
+            helper.assertValueEqual(jar.addSource(50000), 50000, name + " takes any amount");
+            helper.assertValueEqual(jar.getSource(), ElementJarBlockEntity.CAPACITY, name + " stays full");
+            helper.assertBlockProperty(pos, ElementJarBlock.FILL, 11);
+            helper.assertValueEqual(helper.getBlockState(pos).getLightEmission(), jar.element.jarLight(), name + " light");
+        }
+        helper.succeed();
+    }
 }

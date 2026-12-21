@@ -2,6 +2,8 @@
   "values": [
     "ars_arche:water_jar",
     "ars_arche:water_sourcelink",
-    "ars_arche:fire_jar"
+    "ars_arche:fire_jar",
+    "ars_arche:creative_water_jar",
+    "ars_arche:creative_fire_jar"
   ]
 }

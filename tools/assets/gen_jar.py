@@ -88,4 +88,9 @@ open(os.path.join(A, f'blockstates/{ELEMENT}_jar.json'), 'w').write(json.dumps(
     {'variants': {f'fill={i}': {'model': f'ars_arche:block/{ELEMENT}_jar/{ELEMENT}_jar{n}'} for i, n in enumerate(names)}}, indent=2) + '\n')
 os.makedirs(os.path.join(A, 'models/item'), exist_ok=True)
 open(os.path.join(A, f'models/item/{ELEMENT}_jar.json'), 'w').write(json.dumps({'parent': f'ars_arche:block/{ELEMENT}_jar/{ELEMENT}_jar0'}, indent=2) + '\n')
+# Creative jar: always full, so every state and the item use the full model.
+full = f'ars_arche:block/{ELEMENT}_jar/{ELEMENT}_jar100'
+open(os.path.join(A, f'blockstates/creative_{ELEMENT}_jar.json'), 'w').write(json.dumps(
+    {'variants': {f'fill={i}': {'model': full} for i in range(len(names))}}, indent=2) + '\n')
+open(os.path.join(A, f'models/item/creative_{ELEMENT}_jar.json'), 'w').write(json.dumps({'parent': full}, indent=2) + '\n')
 print('ok', cy + row_h, 'rows used')

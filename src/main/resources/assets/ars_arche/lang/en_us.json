@@ -6,5 +6,9 @@
   "ars_nouveau.augment_desc.glyph_water_siphon_glyph_aoe": "Siphons a wider area of water.",
   "ars_nouveau.augment_desc.glyph_water_siphon_glyph_pierce": "Siphons deeper into the water.",
   "ars_arche.jar.fullness": "%s%% full",
-  "block.ars_arche.fire_jar": "Fire Jar"
+  "block.ars_arche.fire_jar": "Fire Jar",
+  "itemGroup.ars_arche": "Ars Arche",
+  "block.ars_arche.creative_water_jar": "Creative Water Jar",
+  "block.ars_arche.creative_fire_jar": "Creative Fire Jar",
+  "ars_arche.jar.creative": "Infinite Source"
 }

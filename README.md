@@ -10,6 +10,8 @@ An [Ars Nouveau](https://github.com/baileyholl/Ars-Nouveau) addon for NeoForge 1
 **Fire** (in progress):
 - **Fire Jar**: stores Fire Source.
 
+Every element also has a **Creative Jar** (always full, gives and takes any amount). Everything is in the **Ars Arche** creative tab.
+
 ## For modpacks
 
 Everything below works with plain datapacks and with [KubeJS](https://kubejs.com).

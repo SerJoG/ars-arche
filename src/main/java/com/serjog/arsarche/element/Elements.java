@@ -16,6 +16,7 @@ public final class Elements {
             Shapes.or(Block.box(2, 0, 2, 14, 2, 14), Block.box(3, 2, 3, 13, 11.5, 13), Block.box(6, 11.5, 6, 10, 15.5, 10)),
             0, ArsArcheConfig.element("water", 50, 100, 3));
     public static final ArsArche.JarBlocks WATER_JAR = ArsArche.registerJar(WATER);
+    public static final ArsArche.JarBlocks CREATIVE_WATER_JAR = ArsArche.registerCreativeJar(WATER);
     public static final ArsArche.SourcelinkBlocks WATER_SOURCELINK = ArsArche.registerSourcelink(WATER);
     public static final EffectSiphon WATER_SIPHON = new EffectSiphon(WATER);
 
@@ -25,6 +26,10 @@ public final class Elements {
                     Block.box(5, 11, 5, 11, 12, 11), Block.box(6, 12, 6, 10, 13, 10), Block.box(6.5, 13, 7.5, 9.5, 16, 8.5)),
             15, ArsArcheConfig.element("fire", 50, 100, 3));
     public static final ArsArche.JarBlocks FIRE_JAR = ArsArche.registerJar(FIRE);
+    public static final ArsArche.JarBlocks CREATIVE_FIRE_JAR = ArsArche.registerCreativeJar(FIRE);
+
+    /** Every glyph of the mod, for the creative tab. */
+    public static final java.util.List<EffectSiphon> GLYPHS = java.util.List.of(WATER_SIPHON);
 
     private Elements() {}
 }

@@ -1,7 +1,6 @@
 package com.serjog.arsarche;
 
 import com.hollingsworth.arsnouveau.api.registry.GlyphRegistry;
-import com.hollingsworth.arsnouveau.setup.registry.CreativeTabRegistry;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -18,14 +17,15 @@ import com.serjog.arsarche.element.ElementSourcelinkBlockEntity;
 import com.serjog.arsarche.element.Elements;
 
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.attachment.AttachmentType;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -39,6 +39,7 @@ public class ArsArche {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MODID);
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MODID);
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, MODID);
+    public static final DeferredRegister<CreativeModeTab> CREATIVE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, MODID);
 
     /** Per chunk: how many times a siphon glyph used each source block (key: BlockPos.asLong). Saved with the chunk. */
@@ -47,7 +48,6 @@ public class ArsArche {
                     .serialize(Codec.unboundedMap(Codec.STRING.xmap(Long::parseLong, String::valueOf), Codec.INT).xmap(HashMap::new, m -> m), m -> !m.isEmpty())
                     .build());
 
-    private static final List<DeferredBlock<?>> CREATIVE_TAB_BLOCKS = new ArrayList<>();
 
     /** An element's jar block (id &lt;element&gt;_jar) and its block entity type. */
     public record JarBlocks(DeferredBlock<ElementJarBlock> block, DeferredHolder<BlockEntityType<?>, BlockEntityType<ElementJarBlockEntity>> entity) {}
@@ -56,12 +56,20 @@ public class ArsArche {
     public record SourcelinkBlocks(DeferredBlock<ElementSourcelinkBlock> block, DeferredHolder<BlockEntityType<?>, BlockEntityType<ElementSourcelinkBlockEntity>> entity) {}
 
     public static JarBlocks registerJar(Element element) {
-        String id = element.id() + "_jar";
+        return registerJar(element, false);
+    }
+
+    /** Always-full jar for creative mode (id creative_&lt;element&gt;_jar), like Ars's Creative Source Jar. */
+    public static JarBlocks registerCreativeJar(Element element) {
+        return registerJar(element, true);
+    }
+
+    private static JarBlocks registerJar(Element element, boolean creative) {
+        String id = (creative ? "creative_" : "") + element.id() + "_jar";
         DeferredHolder<BlockEntityType<?>, BlockEntityType<ElementJarBlockEntity>> entity = DeferredHolder.create(Registries.BLOCK_ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MODID, id));
-        DeferredBlock<ElementJarBlock> block = BLOCKS.registerBlock(id, p -> new ElementJarBlock(element, entity, p), ElementJarBlock.properties(element));
+        DeferredBlock<ElementJarBlock> block = BLOCKS.registerBlock(id, p -> new ElementJarBlock(element, creative, entity, p), ElementJarBlock.properties(element));
         BLOCK_ENTITIES.register(id, () -> BlockEntityType.Builder.of(ElementJarBlockEntity::new, block.get()).build(null));
         ITEMS.registerSimpleBlockItem(block);
-        CREATIVE_TAB_BLOCKS.add(block);
         return new JarBlocks(block, entity);
     }
 
@@ -71,23 +79,26 @@ public class ArsArche {
         DeferredBlock<ElementSourcelinkBlock> block = BLOCKS.registerBlock(id, p -> new ElementSourcelinkBlock(element, entity, p), ElementSourcelinkBlock.PROPERTIES);
         BLOCK_ENTITIES.register(id, () -> BlockEntityType.Builder.of(ElementSourcelinkBlockEntity::new, block.get()).build(null));
         ITEMS.registerSimpleBlockItem(block);
-        CREATIVE_TAB_BLOCKS.add(block);
         return new SourcelinkBlocks(block, entity);
     }
 
+    /** The Ars Arche tab: every item of this mod plus its glyphs. */
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = CREATIVE_TABS.register("ars_arche", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.ars_arche"))
+            .icon(() -> Elements.CREATIVE_WATER_JAR.block().asItem().getDefaultInstance())
+            .displayItems((params, output) -> {
+                ITEMS.getEntries().forEach(item -> output.accept(item.get()));
+                Elements.GLYPHS.forEach(glyph -> output.accept(glyph.getGlyph()));
+            })
+            .build());
+
     public ArsArche(IEventBus modEventBus, ModContainer modContainer) {
-        GlyphRegistry.registerSpell(Elements.WATER_SIPHON); // Also loads Elements, which registers every element's blocks and config.
+        Elements.GLYPHS.forEach(GlyphRegistry::registerSpell); // Also loads Elements, which registers every element's blocks and config.
         modContainer.registerConfig(ModConfig.Type.COMMON, ArsArcheConfig.spec());
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITIES.register(modEventBus);
         ATTACHMENTS.register(modEventBus);
-        modEventBus.addListener(ArsArche::addToCreativeTab);
-    }
-
-    private static void addToCreativeTab(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTab() == CreativeTabRegistry.BLOCKS.get()) {
-            CREATIVE_TAB_BLOCKS.forEach(event::accept);
-        }
+        CREATIVE_TABS.register(modEventBus);
     }
 }

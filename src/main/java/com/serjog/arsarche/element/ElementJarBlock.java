@@ -26,7 +26,10 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** Stores one element's Source. Deliberately not an Ars ISourceTile, so Ars Source can never flow in or out. */
+/**
+ * Stores one element's Source. Deliberately not an Ars ISourceTile, so Ars Source can never flow in or out.
+ * A creative jar, like Ars's Creative Source Jar, is always full: it gives and accepts any amount.
+ */
 public class ElementJarBlock extends BaseEntityBlock {
     /** Fresh per jar, since the light depends on the element. */
     public static BlockBehaviour.Properties properties(Element element) {
@@ -36,13 +39,15 @@ public class ElementJarBlock extends BaseEntityBlock {
     public static final IntegerProperty FILL = IntegerProperty.create("fill", 0, 11);
 
     public final Element element;
+    public final boolean creative;
     final Supplier<BlockEntityType<ElementJarBlockEntity>> entityType;
 
-    public ElementJarBlock(Element element, Supplier<BlockEntityType<ElementJarBlockEntity>> entityType, BlockBehaviour.Properties properties) {
+    public ElementJarBlock(Element element, boolean creative, Supplier<BlockEntityType<ElementJarBlockEntity>> entityType, BlockBehaviour.Properties properties) {
         super(properties);
         this.element = element;
+        this.creative = creative;
         this.entityType = entityType;
-        registerDefaultState(defaultBlockState().setValue(FILL, 0));
+        registerDefaultState(defaultBlockState().setValue(FILL, creative ? 11 : 0));
     }
 
     @Override
@@ -57,7 +62,7 @@ public class ElementJarBlock extends BaseEntityBlock {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return defaultBlockState().setValue(FILL, ElementJarBlockEntity.fillLevel(BlockFillContents.get(context.getItemInHand())));
+        return creative ? defaultBlockState() : defaultBlockState().setValue(FILL, ElementJarBlockEntity.fillLevel(BlockFillContents.get(context.getItemInHand())));
     }
 
     @Override
@@ -78,6 +83,10 @@ public class ElementJarBlock extends BaseEntityBlock {
     // shortcut: the jar item always looks empty and the tooltip shows the %, register a client item property (like Ars's "source") if the look matters.
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        if (creative) {
+            tooltip.add(Component.translatable("ars_arche.jar.creative"));
+            return;
+        }
         int percent = BlockFillContents.get(stack) * 100 / ElementJarBlockEntity.CAPACITY;
         tooltip.add(Component.translatable("ars_arche.jar.fullness", percent));
     }
