@@ -9,14 +9,22 @@ import com.hollingsworth.arsnouveau.client.particle.ParticleColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.shapes.Shapes;
 
-/** Every element and its registered blocks and glyph. Adding an element = one Element + one register call here, plus assets/data. */
+/** Every element and its registered blocks and glyph. Adding an element = one Element + its register calls here, plus assets/data. */
 public final class Elements {
     public static final Element WATER = new Element("water", "Water", "water", SpellSchools.ELEMENTAL_WATER, new ParticleColor(40, 130, 255),
             // Glass flask: base, body, neck and stopper of models/block/water_jar.
             Shapes.or(Block.box(2, 0, 2, 14, 2, 14), Block.box(3, 2, 3, 13, 11.5, 13), Block.box(6, 11.5, 6, 10, 15.5, 10)),
-            ArsArcheConfig.element("water", 50, 100, 3));
-    public static final ArsArche.ElementBlocks WATER_BLOCKS = ArsArche.registerElement(WATER);
+            0, ArsArcheConfig.element("water", 50, 100, 3));
+    public static final ArsArche.JarBlocks WATER_JAR = ArsArche.registerJar(WATER);
+    public static final ArsArche.SourcelinkBlocks WATER_SOURCELINK = ArsArche.registerSourcelink(WATER);
     public static final EffectSiphon WATER_SIPHON = new EffectSiphon(WATER);
+
+    public static final Element FIRE = new Element("fire", "Fire", "lava", SpellSchools.ELEMENTAL_FIRE, new ParticleColor(218, 55, 33),
+            // Lantern: base, cage with corner posts, tiered cap and handle of models/block/fire_jar; glows like a lantern when full.
+            Shapes.or(Block.box(4, 0, 4, 12, 1, 12), Block.box(4.5, 1, 4.5, 11.5, 10, 11.5), Block.box(4, 10, 4, 12, 11, 12),
+                    Block.box(5, 11, 5, 11, 12, 11), Block.box(6, 12, 6, 10, 13, 10), Block.box(6.5, 13, 7.5, 9.5, 16, 8.5)),
+            15, ArsArcheConfig.element("fire", 50, 100, 3));
+    public static final ArsArche.JarBlocks FIRE_JAR = ArsArche.registerJar(FIRE);
 
     private Elements() {}
 }

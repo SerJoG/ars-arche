@@ -7,6 +7,9 @@ An [Ars Nouveau](https://github.com/baileyholl/Ars-Nouveau) addon for NeoForge 1
 - **Water Sourcelink**: makes Water Source from still water nearby and keeps the water.
 - **Water Siphon** glyph: turns still water into Water Source; a water block is drained after 3 uses.
 
+**Fire** (in progress):
+- **Fire Jar**: stores Fire Source.
+
 ## For modpacks
 
 Everything below works with plain datapacks and with [KubeJS](https://kubejs.com).
@@ -15,7 +18,7 @@ Everything below works with plain datapacks and with [KubeJS](https://kubejs.com
 
 `config/ars_arche-common.toml`, one section per element (`[water]`, ...):
 
-| Key | Water default | Meaning |
+| Key | Default | Meaning |
 |---|---|---|
 | `sourcelinkPerBlock` | 50 | Source per source block in range, every 5 seconds |
 | `siphonPerUse` | 100 | Source per siphon glyph use of a source block |

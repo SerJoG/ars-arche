@@ -28,8 +28,11 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** Stores one element's Source. Deliberately not an Ars ISourceTile, so Ars Source can never flow in or out. */
 public class ElementJarBlock extends BaseEntityBlock {
-    public static final BlockBehaviour.Properties PROPERTIES = BlockBehaviour.Properties.of()
-            .sound(SoundType.STONE).strength(2.0f, 6.0f).noOcclusion();
+    /** Fresh per jar, since the light depends on the element. */
+    public static BlockBehaviour.Properties properties(Element element) {
+        return BlockBehaviour.Properties.of().sound(SoundType.STONE).strength(2.0f, 6.0f).noOcclusion()
+                .lightLevel(state -> state.getValue(FILL) * element.jarLight() / 11);
+    }
     public static final IntegerProperty FILL = IntegerProperty.create("fill", 0, 11);
 
     public final Element element;

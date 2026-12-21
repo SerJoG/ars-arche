@@ -11,8 +11,11 @@ ARS_JAR=$(find ~/.gradle/caches -name "ars_nouveau-1.21.1-$ARS_VERSION.jar" | he
 [ -n "$ARS_JAR" ] || { echo "Ars Nouveau $ARS_VERSION jar not in the Gradle cache; run ./gradlew build first." >&2; exit 1; }
 
 py() { python3 -I "$@"; }
-py gen_liquid.py $ASSETS/textures/block/water_source_still.png
-py gen_water_jar.py $ASSETS
+for e in water fire; do
+  py gen_liquid.py $e $ASSETS/textures/block/${e}_source_still.png
+  printf '{\n  "animation": {\n    "frametime": 3\n  }\n}\n' > $ASSETS/textures/block/${e}_source_still.png.mcmeta
+  py gen_jar.py $e $ASSETS
+done
 py gen_sourcelink.py "$ARS_JAR" assets/ars_nouveau/models/block/volcanic_sourcelink.json water $ASSETS/textures/block/water_sourcelink.png
 py gen_glyph.py $ASSETS/textures/item/water_siphon.png
 py gen_structure_empty.py $DATA/structure/empty.nbt

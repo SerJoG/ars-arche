@@ -9,9 +9,9 @@ tools/assets/generate.sh   # regenerate everything; `git status` should then sho
 | Script | Makes |
 |---|---|
 | `paint.py` | Shared Ars-style painters and palettes (used by the others) |
-| `gen_water_jar.py` | Water Jar texture sheet + 12 fill-level models |
+| `gen_jar.py` | An element's jar texture sheet + 12 fill-level models (one design per element) |
 | `gen_sourcelink.py` | A sourcelink texture on an Ars sourcelink model's UV layout (`<pillar painter>` = element) |
-| `gen_liquid.py` | Animated water inside the Water Jar |
+| `gen_liquid.py` | An element's animated liquid inside its jar |
 | `gen_glyph.py` | Water Siphon glyph icon on `glyph_frame_component.png` |
 | `gen_structure_*.py` | GameTest templates `empty` (3x3x3) and `platform` (7x3x7, stone floor) |
 | `zoom.py` | Enlarged preview of a texture, for review |

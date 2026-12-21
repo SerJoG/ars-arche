@@ -22,8 +22,8 @@ public class WaterSourcelinkGameTest {
 
     @GameTest(template = "platform", timeoutTicks = 300)
     public static void generatesFromStillWaterAndKeepsIt(GameTestHelper helper) {
-        helper.setBlock(LINK, Elements.WATER_BLOCKS.sourcelink().get());
-        helper.setBlock(JAR, Elements.WATER_BLOCKS.jar().get());
+        helper.setBlock(LINK, Elements.WATER_SOURCELINK.block().get());
+        helper.setBlock(JAR, Elements.WATER_JAR.block().get());
         helper.setBlock(LEFT, Blocks.WATER);
         helper.setBlock(RIGHT, Blocks.WATER);
         ElementJarBlockEntity jar = helper.getBlockEntity(JAR);
@@ -39,8 +39,8 @@ public class WaterSourcelinkGameTest {
 
     @GameTest(template = "platform", timeoutTicks = 300)
     public static void ignoresFlowingWaterAndLava(GameTestHelper helper) {
-        helper.setBlock(LINK, Elements.WATER_BLOCKS.sourcelink().get());
-        helper.setBlock(JAR, Elements.WATER_BLOCKS.jar().get());
+        helper.setBlock(LINK, Elements.WATER_SOURCELINK.block().get());
+        helper.setBlock(JAR, Elements.WATER_JAR.block().get());
         helper.setBlock(LEFT, Blocks.LAVA);
         helper.setBlock(RIGHT, Blocks.WATER.defaultBlockState().setValue(LiquidBlock.LEVEL, 1));
         ElementJarBlockEntity jar = helper.getBlockEntity(JAR);
@@ -53,7 +53,7 @@ public class WaterSourcelinkGameTest {
 
     @GameTest(template = "platform", timeoutTicks = 300)
     public static void noJarInRangeDoesNothing(GameTestHelper helper) {
-        helper.setBlock(LINK, Elements.WATER_BLOCKS.sourcelink().get());
+        helper.setBlock(LINK, Elements.WATER_SOURCELINK.block().get());
         helper.setBlock(LEFT, Blocks.WATER);
 
         helper.runAfterDelay(WAIT, () -> {

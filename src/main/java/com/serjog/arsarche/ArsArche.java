@@ -47,28 +47,32 @@ public class ArsArche {
                     .serialize(Codec.unboundedMap(Codec.STRING.xmap(Long::parseLong, String::valueOf), Codec.INT).xmap(HashMap::new, m -> m), m -> !m.isEmpty())
                     .build());
 
-    private static final List<ElementBlocks> ELEMENT_BLOCKS = new ArrayList<>();
+    private static final List<DeferredBlock<?>> CREATIVE_TAB_BLOCKS = new ArrayList<>();
 
-    /** An element's registered jar and sourcelink (ids &lt;element&gt;_jar, &lt;element&gt;_sourcelink). */
-    public record ElementBlocks(Element element,
-                                DeferredBlock<ElementJarBlock> jar,
-                                DeferredHolder<BlockEntityType<?>, BlockEntityType<ElementJarBlockEntity>> jarEntity,
-                                DeferredBlock<ElementSourcelinkBlock> sourcelink,
-                                DeferredHolder<BlockEntityType<?>, BlockEntityType<ElementSourcelinkBlockEntity>> sourcelinkEntity) {}
+    /** An element's jar block (id &lt;element&gt;_jar) and its block entity type. */
+    public record JarBlocks(DeferredBlock<ElementJarBlock> block, DeferredHolder<BlockEntityType<?>, BlockEntityType<ElementJarBlockEntity>> entity) {}
 
-    public static ElementBlocks registerElement(Element element) {
-        String jarId = element.id() + "_jar", linkId = element.id() + "_sourcelink";
-        DeferredHolder<BlockEntityType<?>, BlockEntityType<ElementJarBlockEntity>> jarEntity = DeferredHolder.create(Registries.BLOCK_ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MODID, jarId));
-        DeferredHolder<BlockEntityType<?>, BlockEntityType<ElementSourcelinkBlockEntity>> linkEntity = DeferredHolder.create(Registries.BLOCK_ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MODID, linkId));
-        DeferredBlock<ElementJarBlock> jar = BLOCKS.registerBlock(jarId, p -> new ElementJarBlock(element, jarEntity, p), ElementJarBlock.PROPERTIES);
-        DeferredBlock<ElementSourcelinkBlock> link = BLOCKS.registerBlock(linkId, p -> new ElementSourcelinkBlock(element, linkEntity, p), ElementSourcelinkBlock.PROPERTIES);
-        BLOCK_ENTITIES.register(jarId, () -> BlockEntityType.Builder.of(ElementJarBlockEntity::new, jar.get()).build(null));
-        BLOCK_ENTITIES.register(linkId, () -> BlockEntityType.Builder.of(ElementSourcelinkBlockEntity::new, link.get()).build(null));
-        ITEMS.registerSimpleBlockItem(jar);
-        ITEMS.registerSimpleBlockItem(link);
-        ElementBlocks blocks = new ElementBlocks(element, jar, jarEntity, link, linkEntity);
-        ELEMENT_BLOCKS.add(blocks);
-        return blocks;
+    /** An element's sourcelink block (id &lt;element&gt;_sourcelink) and its block entity type. */
+    public record SourcelinkBlocks(DeferredBlock<ElementSourcelinkBlock> block, DeferredHolder<BlockEntityType<?>, BlockEntityType<ElementSourcelinkBlockEntity>> entity) {}
+
+    public static JarBlocks registerJar(Element element) {
+        String id = element.id() + "_jar";
+        DeferredHolder<BlockEntityType<?>, BlockEntityType<ElementJarBlockEntity>> entity = DeferredHolder.create(Registries.BLOCK_ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MODID, id));
+        DeferredBlock<ElementJarBlock> block = BLOCKS.registerBlock(id, p -> new ElementJarBlock(element, entity, p), ElementJarBlock.properties(element));
+        BLOCK_ENTITIES.register(id, () -> BlockEntityType.Builder.of(ElementJarBlockEntity::new, block.get()).build(null));
+        ITEMS.registerSimpleBlockItem(block);
+        CREATIVE_TAB_BLOCKS.add(block);
+        return new JarBlocks(block, entity);
+    }
+
+    public static SourcelinkBlocks registerSourcelink(Element element) {
+        String id = element.id() + "_sourcelink";
+        DeferredHolder<BlockEntityType<?>, BlockEntityType<ElementSourcelinkBlockEntity>> entity = DeferredHolder.create(Registries.BLOCK_ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MODID, id));
+        DeferredBlock<ElementSourcelinkBlock> block = BLOCKS.registerBlock(id, p -> new ElementSourcelinkBlock(element, entity, p), ElementSourcelinkBlock.PROPERTIES);
+        BLOCK_ENTITIES.register(id, () -> BlockEntityType.Builder.of(ElementSourcelinkBlockEntity::new, block.get()).build(null));
+        ITEMS.registerSimpleBlockItem(block);
+        CREATIVE_TAB_BLOCKS.add(block);
+        return new SourcelinkBlocks(block, entity);
     }
 
     public ArsArche(IEventBus modEventBus, ModContainer modContainer) {
@@ -83,10 +87,7 @@ public class ArsArche {
 
     private static void addToCreativeTab(BuildCreativeModeTabContentsEvent event) {
         if (event.getTab() == CreativeTabRegistry.BLOCKS.get()) {
-            for (ElementBlocks blocks : ELEMENT_BLOCKS) {
-                event.accept(blocks.jar());
-                event.accept(blocks.sourcelink());
-            }
+            CREATIVE_TAB_BLOCKS.forEach(event::accept);
         }
     }
 }

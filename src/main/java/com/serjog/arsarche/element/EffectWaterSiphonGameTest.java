@@ -21,7 +21,7 @@ public class EffectWaterSiphonGameTest {
     @GameTest(template = "platform")
     public static void drainsWaterOnThirdUse(GameTestHelper helper) {
         helper.assertTrue(GlyphRegistry.getSpellpartMap().containsKey(Elements.WATER_SIPHON.getRegistryName()), "glyph registered");
-        helper.setBlock(JAR, Elements.WATER_BLOCKS.jar().get());
+        helper.setBlock(JAR, Elements.WATER_JAR.block().get());
         helper.setBlock(WATER, Blocks.WATER);
         ElementJarBlockEntity jar = helper.getBlockEntity(JAR);
 
@@ -47,7 +47,7 @@ public class EffectWaterSiphonGameTest {
 
     @GameTest(template = "platform")
     public static void ignoresFlowingWaterAndLava(GameTestHelper helper) {
-        helper.setBlock(JAR, Elements.WATER_BLOCKS.jar().get());
+        helper.setBlock(JAR, Elements.WATER_JAR.block().get());
         helper.setBlock(WATER, Blocks.WATER.defaultBlockState().setValue(LiquidBlock.LEVEL, 1));
         BlockPos lava = new BlockPos(5, 1, 3);
         helper.setBlock(lava, Blocks.LAVA);
