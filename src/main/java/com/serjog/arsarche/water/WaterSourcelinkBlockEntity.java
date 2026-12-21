@@ -1,6 +1,7 @@
 package com.serjog.arsarche.water;
 
 import com.serjog.arsarche.ArsArche;
+import com.serjog.arsarche.ArsArcheConfig;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -12,7 +13,6 @@ import net.minecraft.world.level.block.state.BlockState;
 /** Turns nearby still water into Water Source for nearby Water Jars. Keeps no state: with no jar in range nothing is made. */
 public class WaterSourcelinkBlockEntity extends BlockEntity {
     public static final int INTERVAL_TICKS = 100;   // Same cadence Ars sourcelinks use to push Source.
-    public static final int PER_WATER_BLOCK = 50;
     public static final int WATER_RANGE = 2;        // 5x3x5 area around the sourcelink.
     public static final int JAR_RANGE = 5;          // Same as Ars sourcelinks.
 
@@ -24,7 +24,7 @@ public class WaterSourcelinkBlockEntity extends BlockEntity {
         if (level.getGameTime() % INTERVAL_TICKS != 0 || !(level instanceof ServerLevel server)) return;
         int water = countStillWater(level, pos);
         if (water == 0) return;
-        int given = WaterJarBlockEntity.fillNearbyJars(server, pos, JAR_RANGE, water * PER_WATER_BLOCK);
+        int given = WaterJarBlockEntity.fillNearbyJars(server, pos, JAR_RANGE, water * ArsArcheConfig.SOURCELINK_PER_WATER_BLOCK.getAsInt());
         if (given > 0) {
             server.sendParticles(ParticleTypes.SPLASH, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 12, 0.3, 0.1, 0.3, 0.0);
         }

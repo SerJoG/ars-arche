@@ -33,6 +33,8 @@ repositories {
     maven { url = 'https://maven.minecraftforge.net/' } // TerraBlender
     maven { url = 'https://cursemaven.com' } // Jade, Infiniverse
     mavenCentral() // Lucene
+    maven { url = 'https://maven.latvian.dev/releases' } // KubeJS, Rhino (dev only)
+    maven { url = 'https://jitpack.io' } // KubeJS's GIF library (dev only)
 }
 
 base {
@@ -75,6 +77,8 @@ neoForge {
         // The gametest system is also enabled by default for other run configs under the /test command.
         gameTestServer {
             type = "gameTestServer"
+            // Own folder, so the test-only KubeJS script never reaches the dev world in run/.
+            gameDirectory = project.file('run-gametest')
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
@@ -131,6 +135,9 @@ dependencies {
     clientTestMods "com.hollingsworth.ars_nouveau:ars_nouveau-${minecraft_version}:${ars_nouveau_version}"
     clientTestMods "top.theillusivec4.curios:curios-neoforge:${curios_version}"
     clientTestMods "software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
+
+    // KubeJS in the dev game only, to test pack scripts (#9). Not a dependency of the mod.
+    localRuntime "dev.latvian.mods:kubejs-neoforge:${kubejs_version}"
 
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
@@ -192,6 +199,13 @@ publishing {
         }
     }
 }
+
+// Test-only KubeJS scripts for the game-test server (#9).
+tasks.register('copyGameTestKubeJS', Copy) {
+    from 'src/gametest/kubejs'
+    into 'run-gametest/kubejs'
+}
+tasks.matching { it.name == 'runGameTestServer' }.configureEach { dependsOn 'copyGameTestKubeJS' }
 
 // Collects our jar and the mods it needs for mc-runtime-test; CI copies them to run/mods (not done locally, runClient also loads run/mods).
 tasks.register('stageClientTestMods', Copy) {

@@ -1,6 +1,7 @@
 package com.serjog.arsarche.water;
 
 import com.serjog.arsarche.ArsArche;
+import com.serjog.arsarche.ArsArcheConfig;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -32,7 +33,7 @@ public class WaterSourcelinkGameTest {
             int stored = jar.getWaterSource();
             helper.assertTrue(stored > 0, "jar filled");
             // Two still water blocks per interval.
-            helper.assertValueEqual(stored % (2 * WaterSourcelinkBlockEntity.PER_WATER_BLOCK), 0, "stored is a multiple of 2 water blocks");
+            helper.assertValueEqual(stored % (2 * ArsArcheConfig.SOURCELINK_PER_WATER_BLOCK.getAsInt()), 0, "stored is a multiple of 2 water blocks");
             helper.assertTrue(helper.getBlockState(LEFT).getFluidState().isSource(), "water kept");
         });
     }

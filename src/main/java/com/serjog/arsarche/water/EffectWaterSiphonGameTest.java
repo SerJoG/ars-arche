@@ -2,6 +2,7 @@ package com.serjog.arsarche.water;
 
 import com.hollingsworth.arsnouveau.api.registry.GlyphRegistry;
 import com.serjog.arsarche.ArsArche;
+import com.serjog.arsarche.ArsArcheConfig;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -25,15 +26,15 @@ public class EffectWaterSiphonGameTest {
         helper.setBlock(WATER, Blocks.WATER);
         WaterJarBlockEntity jar = helper.getBlockEntity(JAR);
 
-        for (int use = 1; use <= EffectWaterSiphon.USES_PER_WATER_BLOCK; use++) {
+        for (int use = 1; use <= ArsArcheConfig.SIPHON_USES_PER_WATER_BLOCK.getAsInt(); use++) {
             helper.assertTrue(helper.getBlockState(WATER).getFluidState().isSource(), "water still there before use " + use);
-            helper.assertValueEqual(EffectWaterSiphon.siphon(helper.getLevel(), helper.absolutePos(WATER)), EffectWaterSiphon.PER_WATER_BLOCK, "given on use " + use);
+            helper.assertValueEqual(EffectWaterSiphon.siphon(helper.getLevel(), helper.absolutePos(WATER)), ArsArcheConfig.SIPHON_PER_USE.getAsInt(), "given on use " + use);
         }
         helper.assertBlockPresent(Blocks.AIR, WATER);
-        helper.assertValueEqual(jar.getWaterSource(), EffectWaterSiphon.USES_PER_WATER_BLOCK * EffectWaterSiphon.PER_WATER_BLOCK, "jar");
+        helper.assertValueEqual(jar.getWaterSource(), ArsArcheConfig.SIPHON_USES_PER_WATER_BLOCK.getAsInt() * ArsArcheConfig.SIPHON_PER_USE.getAsInt(), "jar");
         // One use yields less than a sourcelink makes from that block in a minute.
-        int sourcelinkPerMinute = WaterSourcelinkBlockEntity.PER_WATER_BLOCK * 1200 / WaterSourcelinkBlockEntity.INTERVAL_TICKS;
-        helper.assertTrue(EffectWaterSiphon.PER_WATER_BLOCK < sourcelinkPerMinute, "glyph yields less than the sourcelink");
+        int sourcelinkPerMinute = ArsArcheConfig.SOURCELINK_PER_WATER_BLOCK.getAsInt() * 1200 / WaterSourcelinkBlockEntity.INTERVAL_TICKS;
+        helper.assertTrue(ArsArcheConfig.SIPHON_PER_USE.getAsInt() < sourcelinkPerMinute, "glyph yields less than the sourcelink");
         helper.succeed();
     }
 

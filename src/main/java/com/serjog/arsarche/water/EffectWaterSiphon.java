@@ -17,6 +17,7 @@ import com.hollingsworth.arsnouveau.api.util.SpellUtil;
 import com.hollingsworth.arsnouveau.common.spell.augment.AugmentAOE;
 import com.hollingsworth.arsnouveau.common.spell.augment.AugmentPierce;
 import com.serjog.arsarche.ArsArche;
+import com.serjog.arsarche.ArsArcheConfig;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -31,10 +32,6 @@ import net.minecraft.world.phys.BlockHitResult;
 /** Glyph: turns targeted still water into Water Source for nearby Water Jars, using the water up (unlike the sourcelink). */
 public class EffectWaterSiphon extends AbstractEffect {
     public static final EffectWaterSiphon INSTANCE = new EffectWaterSiphon();
-    /** Per use. Less than a Water Sourcelink over time: it gives 50 per block every 5 seconds, keeps the water and needs no mana. */
-    public static final int PER_WATER_BLOCK = 100;
-    /** A water block is drained on this use. */
-    public static final int USES_PER_WATER_BLOCK = 3;
 
     private EffectWaterSiphon() {
         super(ResourceLocation.fromNamespaceAndPath(ArsArche.MODID, "glyph_water_siphon"), "Water Siphon");
@@ -54,18 +51,18 @@ public class EffectWaterSiphon extends AbstractEffect {
 
     /**
      * Turns one still water block at pos into Water Source for Water Jars near it; the block is drained on its
-     * USES_PER_WATER_BLOCK-th use. A use only counts if a jar took some. Returns how much was given.
+     * last use (see ArsArcheConfig). Yields less than a Water Sourcelink over time, which keeps the water and needs no mana. A use only counts if a jar took some. Returns how much was given.
      */
     public static int siphon(ServerLevel level, BlockPos pos) {
         if (!WaterSource.isStillWater(level.getBlockState(pos))) return 0;
-        int given = WaterJarBlockEntity.fillNearbyJars(level, pos, WaterSourcelinkBlockEntity.JAR_RANGE, PER_WATER_BLOCK);
+        int given = WaterJarBlockEntity.fillNearbyJars(level, pos, WaterSourcelinkBlockEntity.JAR_RANGE, ArsArcheConfig.SIPHON_PER_USE.getAsInt());
         if (given == 0) return 0;
 
         // shortcut: a count stays if the water is removed some other way (e.g. a bucket), so new water there starts used; clear counts on block change if that matters.
         LevelChunk chunk = level.getChunkAt(pos);
         Map<Long, Integer> uses = chunk.getData(ArsArche.SIPHON_USES);
         int used = uses.merge(pos.asLong(), 1, Integer::sum);
-        if (used >= USES_PER_WATER_BLOCK) {
+        if (used >= ArsArcheConfig.SIPHON_USES_PER_WATER_BLOCK.getAsInt()) {
             uses.remove(pos.asLong());
             level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
         }
