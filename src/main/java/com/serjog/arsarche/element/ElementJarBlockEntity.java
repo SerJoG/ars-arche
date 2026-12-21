@@ -48,6 +48,7 @@ public class ElementJarBlockEntity extends BlockEntity {
             if (added > 0) {
                 given += added;
                 element.orb(level, from, jar.getBlockPos());
+                element.burst(level, jar.getBlockPos());
             }
         }
         return given;

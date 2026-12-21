@@ -32,6 +32,8 @@ Everything below works with plain datapacks and with [KubeJS](https://kubejs.com
 
 The glyphs' mana cost and tier are in Ars Nouveau's own glyph config.
 
+Client: `config/ars_arche-client.toml` → `ambientJarParticles` (default `true`) turns the idle glow around jars on or off.
+
 ### Tags
 
 `ars_arche:<element>_sources` (block tags): blocks that feed that element's sourcelink and siphon glyph. `ars_arche:water_sources` contains `minecraft:water`, `ars_arche:fire_sources` contains `minecraft:lava`. A fluid counts only as a full source block, never flowing.

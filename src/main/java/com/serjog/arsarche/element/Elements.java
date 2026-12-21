@@ -17,7 +17,7 @@ public final class Elements {
             // Ars sourcelink shape (its model is reused): base, pillar and an arm on each side.
             Shapes.or(Block.box(4, 0, 4, 12, 6, 12), Block.box(6, 6, 6, 10, 16, 10),
                     Block.box(7, 0, 0, 9, 14, 6), Block.box(7, 0, 10, 9, 14, 16), Block.box(0, 0, 7, 6, 14, 9), Block.box(10, 0, 7, 16, 14, 9)),
-            0, ArsArcheConfig.element("water", 50, 100));
+            JarAmbient.WAVES, 0, ArsArcheConfig.element("water", 50, 100));
     public static final ArsArche.JarBlocks WATER_JAR = ArsArche.registerJar(WATER);
     public static final ArsArche.JarBlocks CREATIVE_WATER_JAR = ArsArche.registerCreativeJar(WATER);
     public static final ArsArche.SourcelinkBlocks WATER_SOURCELINK = ArsArche.registerSourcelink(WATER);
@@ -31,7 +31,7 @@ public final class Elements {
             Shapes.or(Block.box(3, 0, 3, 13, 2.5, 13), Block.box(5.5, 2.5, 5.5, 10.5, 6.5, 10.5), Block.box(1, 6.5, 1, 15, 12, 15),
                     Block.box(5, 12, 5, 11, 16, 11),
                     Block.box(1, 12, 1, 3.5, 16, 3.5), Block.box(12.5, 12, 1, 15, 16, 3.5), Block.box(1, 12, 12.5, 3.5, 16, 15), Block.box(12.5, 12, 12.5, 15, 16, 15)),
-            15, ArsArcheConfig.element("fire", 50, 100));
+            JarAmbient.FLAMES, 15, ArsArcheConfig.element("fire", 50, 100));
     public static final ArsArche.JarBlocks FIRE_JAR = ArsArche.registerJar(FIRE);
     public static final ArsArche.JarBlocks CREATIVE_FIRE_JAR = ArsArche.registerCreativeJar(FIRE);
     public static final ArsArche.SourcelinkBlocks FIRE_SOURCELINK = ArsArche.registerSourcelink(FIRE);
@@ -43,7 +43,7 @@ public final class Elements {
                     Block.box(3.5, 10, 3.5, 12.5, 13, 12.5), Block.box(2.5, 13, 2.5, 13.5, 15, 13.5),
                     Block.box(1.5, 0.5, 7, 2.5, 14, 9), Block.box(13.5, 0.5, 7, 14.5, 14, 9)),
             Shapes.block(), // shortcut: placeholder until the Earth Sourcelink (#24) has its model.
-            0, ArsArcheConfig.element("earth", 50, 100));
+            JarAmbient.ORBIT, 0, ArsArcheConfig.element("earth", 50, 100));
     public static final ArsArche.JarBlocks EARTH_JAR = ArsArche.registerJar(EARTH);
     public static final ArsArche.JarBlocks CREATIVE_EARTH_JAR = ArsArche.registerCreativeJar(EARTH);
 

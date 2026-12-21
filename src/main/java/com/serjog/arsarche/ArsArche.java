@@ -9,6 +9,7 @@ import java.util.Map;
 import java.util.function.Supplier;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.serjog.arsarche.element.Element;
 import com.serjog.arsarche.element.ElementJarBlock;
 import com.serjog.arsarche.element.ElementJarBlockEntity;
@@ -17,7 +18,11 @@ import com.serjog.arsarche.element.ElementSourcelinkBlockEntity;
 import com.serjog.arsarche.element.Elements;
 import com.serjog.arsarche.element.SiphonResult;
 
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
@@ -41,6 +46,20 @@ public class ArsArche {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MODID);
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MODID);
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, MODID);
+    public static final DeferredRegister<ParticleType<?>> PARTICLES = DeferredRegister.create(Registries.PARTICLE_TYPE, MODID);
+    /** A block chunk orbiting a point (Earth Jar's asteroid ring); drawn by client.OrbitingBlockParticle. */
+    public static final DeferredHolder<ParticleType<?>, ParticleType<BlockParticleOption>> ORBITING_BLOCK = PARTICLES.register("orbiting_block",
+            () -> new ParticleType<BlockParticleOption>(false) {
+                @Override
+                public MapCodec<BlockParticleOption> codec() {
+                    return BlockParticleOption.codec(this);
+                }
+
+                @Override
+                public StreamCodec<? super RegistryFriendlyByteBuf, BlockParticleOption> streamCodec() {
+                    return BlockParticleOption.streamCodec(this);
+                }
+            });
     public static final DeferredRegister<CreativeModeTab> CREATIVE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, MODID);
 
@@ -97,11 +116,13 @@ public class ArsArche {
     public ArsArche(IEventBus modEventBus, ModContainer modContainer) {
         Elements.GLYPHS.forEach(GlyphRegistry::registerSpell); // Also loads Elements, which registers every element's blocks and config.
         modContainer.registerConfig(ModConfig.Type.COMMON, ArsArcheConfig.spec());
+        modContainer.registerConfig(ModConfig.Type.CLIENT, ArsArcheConfig.CLIENT_SPEC);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITIES.register(modEventBus);
         ATTACHMENTS.register(modEventBus);
         CREATIVE_TABS.register(modEventBus);
+        PARTICLES.register(modEventBus);
         modEventBus.addListener((RegisterDataMapTypesEvent event) -> event.register(SiphonResult.DATA_MAP));
     }
 }

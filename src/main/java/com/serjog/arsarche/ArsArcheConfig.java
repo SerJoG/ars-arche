@@ -20,6 +20,14 @@ public final class ArsArcheConfig {
         return config;
     }
 
+    private static final ModConfigSpec.Builder CLIENT_BUILDER = new ModConfigSpec.Builder();
+
+    /** config/ars_arche-client.toml */
+    public static final ModConfigSpec.BooleanValue AMBIENT_JAR_PARTICLES = CLIENT_BUILDER
+            .comment("Idle glow particles around jars that hold Source.")
+            .define("ambientJarParticles", true);
+    static final ModConfigSpec CLIENT_SPEC = CLIENT_BUILDER.build();
+
     // Built on first use, after Elements has defined every element's section.
     private static ModConfigSpec spec;
 

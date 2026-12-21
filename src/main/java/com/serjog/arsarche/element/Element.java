@@ -26,9 +26,10 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  * @param color       of its Ars-style particles
  * @param jarShape        collision/outline shape of its jar, matching the jar's own model
  * @param sourcelinkShape collision/outline shape of its sourcelink, matching its model
+ * @param ambient     its jar's idle particles
  * @param light       light (0-15) of its sourcelink, and of its jar when full (scaled by fill level)
  */
-public record Element(String id, String name, String sourceBlock, SpellSchool school, ParticleColor color, VoxelShape jarShape, VoxelShape sourcelinkShape, int light, Config config) {
+public record Element(String id, String name, String sourceBlock, SpellSchool school, ParticleColor color, VoxelShape jarShape, VoxelShape sourcelinkShape, JarAmbient ambient, int light, Config config) {
 
     /** Balance numbers from config/ars_arche-common.toml. */
     public record Config(ModConfigSpec.IntValue sourcelinkPerBlock, ModConfigSpec.IntValue siphonPerUse) {}
