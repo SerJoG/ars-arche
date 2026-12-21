@@ -1,5 +1,9 @@
 {
   "block.ars_arche.water_jar": "Water Jar",
   "ars_arche.water_jar.fullness": "%s%% full",
-  "block.ars_arche.water_sourcelink": "Water Sourcelink"
+  "block.ars_arche.water_sourcelink": "Water Sourcelink",
+  "ars_arche.glyph_name.glyph_water_siphon": "Water Siphon",
+  "ars_arche.glyph_desc.glyph_water_siphon": "Turns still water into Water Source for nearby Water Jars. Each water block lasts 3 uses. Flowing water and other fluids give nothing, and nothing is used without a Water Jar in range.",
+  "ars_nouveau.augment_desc.glyph_water_siphon_glyph_aoe": "Siphons a wider area of water.",
+  "ars_nouveau.augment_desc.glyph_water_siphon_glyph_pierce": "Siphons deeper into the water."
 }

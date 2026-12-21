@@ -34,4 +34,4 @@ jobs:
           modloader: neoforge
           mc-runtime-test: neoforge
           java: 21
-          headlessmc-command: --jvm "-Dneoforge.enableGameTest=true -Dneoforge.enabledGameTestNamespaces=ars_arche -DMcRuntimeGameTestMinExpectedGameTests=5"
+          headlessmc-command: --jvm "-Dneoforge.enableGameTest=true -Dneoforge.enabledGameTestNamespaces=ars_arche -DMcRuntimeGameTestMinExpectedGameTests=8"
