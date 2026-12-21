@@ -35,9 +35,10 @@ public final class Elements {
     public static final ArsArche.JarBlocks FIRE_JAR = ArsArche.registerJar(FIRE);
     public static final ArsArche.JarBlocks CREATIVE_FIRE_JAR = ArsArche.registerCreativeJar(FIRE);
     public static final ArsArche.SourcelinkBlocks FIRE_SOURCELINK = ArsArche.registerSourcelink(FIRE);
+    public static final EffectSiphon FIRE_SIPHON = new EffectSiphon(FIRE);
 
     /** Every glyph of the mod, for the creative tab. */
-    public static final java.util.List<EffectSiphon> GLYPHS = java.util.List.of(WATER_SIPHON);
+    public static final java.util.List<EffectSiphon> GLYPHS = java.util.List.of(WATER_SIPHON, FIRE_SIPHON);
 
     private Elements() {}
 }

@@ -1,0 +1,16 @@
+{
+  "type": "ars_nouveau:glyph",
+  "exp": 27,
+  "inputs": [
+    {
+      "item": "ars_nouveau:fire_essence"
+    },
+    {
+      "item": "minecraft:magma_cream"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "ars_arche:glyph_fire_siphon"
+  }
+}

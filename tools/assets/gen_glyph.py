@@ -1,25 +1,42 @@
-# Draws the Water Siphon's water-drop symbol onto the glyph frame from the Ars Nouveau example addon
-# (glyph_frame_component.png, Unlicense / public domain). Usage: gen_glyph.py <out.png>
+# Draws an element's siphon glyph symbol onto the glyph frame from the Ars Nouveau example addon
+# (glyph_frame_component.png, Unlicense / public domain). Usage: gen_glyph.py <element> <out.png>
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from paint import write_png
 from pngread import read
+
+SYMBOLS = {
+    'water': ([  # drop; k=outline, d=dark, m=mid, l=light
+        "....kk....",
+        "...kmmk...",
+        "...kmmk...",
+        "..kmmmmk..",
+        "..kmlmmk..",
+        ".kmllmmmk.",
+        ".kmlmmmdk.",
+        ".kmmmmmdk.",
+        ".kdmmmddk.",
+        "..kdddk...",
+        "...kkk....",
+    ], {'k': (18, 40, 92), 'd': (30, 84, 168), 'm': (52, 128, 210), 'l': (150, 210, 245)}),
+    'fire': ([  # flame; k=outline, m=red, l=orange, o=cream core (Ars fire essence tones)
+        ".....k....",
+        "....kmk...",
+        "....kmk.k.",
+        "...kmlmkmk",
+        "..kmmlmmk.",
+        "..kmlllmk.",
+        ".kmllollmk",
+        ".kmlloolmk",
+        ".kmlloolmk",
+        "..kmllllk.",
+        "...kkkkk..",
+    ], {'k': (114, 3, 50), 'm': (191, 19, 40), 'l': (235, 137, 95), 'o': (255, 248, 209)}),
+}
+element, out = sys.argv[1], sys.argv[2]
 img = [list(r) for r in read(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'glyph_frame_component.png'))]
-DROP = [  # 10x11 drop, k=outline, d=dark, m=mid, l=light
-    "....kk....",
-    "...kmmk...",
-    "...kmmk...",
-    "..kmmmmk..",
-    "..kmlmmk..",
-    ".kmllmmmk.",
-    ".kmlmmmdk.",
-    ".kmmmmmdk.",
-    ".kdmmmddk.",
-    "..kdddk...",
-    "...kkk....",
-]
-C = {'k': (18, 40, 92), 'd': (30, 84, 168), 'm': (52, 128, 210), 'l': (150, 210, 245)}
-for y, row in enumerate(DROP):
+shape, colours = SYMBOLS[element]
+for y, row in enumerate(shape):
     for x, ch in enumerate(row):
-        if ch != '.': img[3 + y][3 + x] = C[ch] + (255,)
-write_png(sys.argv[1], img)
+        if ch != '.': img[3 + y][3 + x] = colours[ch] + (255,)
+write_png(out, img)

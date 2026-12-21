@@ -13,7 +13,7 @@ tools/assets/generate.sh   # regenerate everything; `git status` should then sho
 | `gen_model.py` | An element block with its own model (e.g. the Fire Sourcelink brazier): sheet, model, blockstate, item model |
 | `gen_sourcelink.py` | A sourcelink texture on an Ars sourcelink model's UV layout (`<pillar painter>` = element) |
 | `gen_liquid.py` | An element's animated liquid inside its jar |
-| `gen_glyph.py` | Water Siphon glyph icon on `glyph_frame_component.png` |
+| `gen_glyph.py` | An element's siphon glyph icon on `glyph_frame_component.png` |
 | `gen_structure_*.py` | GameTest templates `empty` (3x3x3) and `platform` (7x3x7, stone floor) |
 | `zoom.py` | Enlarged preview of a texture, for review |
 

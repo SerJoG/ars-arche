@@ -18,7 +18,8 @@ for e in water fire; do
 done
 py gen_sourcelink.py "$ARS_JAR" assets/ars_nouveau/models/block/volcanic_sourcelink.json water $ASSETS/textures/block/water_sourcelink.png
 py gen_model.py fire_sourcelink $ASSETS
-py gen_glyph.py $ASSETS/textures/item/water_siphon.png
+py gen_glyph.py water $ASSETS/textures/item/water_siphon.png
+py gen_glyph.py fire $ASSETS/textures/item/fire_siphon.png
 py gen_structure_empty.py $DATA/structure/empty.nbt
 py gen_structure_platform.py $DATA/structure/platform.nbt
 echo "Regenerated."

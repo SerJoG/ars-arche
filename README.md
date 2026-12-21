@@ -7,9 +7,10 @@ An [Ars Nouveau](https://github.com/baileyholl/Ars-Nouveau) addon for NeoForge 1
 - **Water Sourcelink**: makes Water Source from still water nearby and keeps the water.
 - **Water Siphon** glyph: turns still water into Water Source; a water block is drained after 3 uses.
 
-**Fire** (in progress):
+**Fire**:
 - **Fire Jar**: stores Fire Source.
 - **Fire Sourcelink**: a brazier that makes Fire Source from still lava nearby and keeps the lava; glows like a lantern.
+- **Fire Siphon** glyph: turns still lava into Fire Source; a lava block is drained after 3 uses.
 
 Every element also has a **Creative Jar** (always full, gives and takes any amount). Everything is in the **Ars Arche** creative tab.
 
@@ -61,7 +62,7 @@ ServerEvents.recipes(event => {
 
 Usable from other mods or KubeJS (`Java.loadClass`), with an element from `com.serjog.arsarche.element.Elements` (e.g. `Elements.WATER`):
 - `ElementJarBlockEntity.fillNearbyJars(ServerLevel, BlockPos, Element, int range, int amount)`
-- `Elements.WATER_SIPHON.siphon(ServerLevel, BlockPos)`
+- `Elements.WATER_SIPHON.siphon(ServerLevel, BlockPos)` (also `FIRE_SIPHON`)
 - `Element.isSource(BlockState)`
 
 ## Development
