@@ -4,8 +4,14 @@ import com.hollingsworth.arsnouveau.common.items.data.BlockFillContents;
 import com.hollingsworth.arsnouveau.setup.registry.DataComponentRegistry;
 import com.serjog.arsarche.ArsArche;
 
+import java.util.Comparator;
+import java.util.List;
+import java.util.stream.StreamSupport;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -25,6 +31,26 @@ public class WaterJarBlockEntity extends BlockEntity {
     public static int fillLevel(int amount) {
         if (amount <= 0) return 0;
         return Math.min(amount / 1000 + 1, 11);
+    }
+
+    /** Gives up to amount Water Source to Water Jars within range of from, nearest first. Returns how much was given. */
+    public static int fillNearbyJars(ServerLevel level, BlockPos from, int range, int amount) {
+        List<WaterJarBlockEntity> jars = StreamSupport.stream(BlockPos.betweenClosed(from.offset(-range, -range, -range), from.offset(range, range, range)).spliterator(), false)
+                .map(p -> level.getBlockEntity(p) instanceof WaterJarBlockEntity jar ? jar : null)
+                .filter(jar -> jar != null)
+                .sorted(Comparator.comparingDouble(jar -> jar.getBlockPos().distSqr(from)))
+                .toList();
+        int given = 0;
+        for (WaterJarBlockEntity jar : jars) {
+            if (given == amount) break;
+            int added = jar.addWaterSource(amount - given);
+            if (added > 0) {
+                given += added;
+                BlockPos p = jar.getBlockPos();
+                level.sendParticles(ParticleTypes.SPLASH, p.getX() + 0.5, p.getY() + 1.0, p.getZ() + 0.5, 8, 0.2, 0.1, 0.2, 0.0);
+            }
+        }
+        return given;
     }
 
     public int getWaterSource() {

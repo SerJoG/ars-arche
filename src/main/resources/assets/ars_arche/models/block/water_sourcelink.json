@@ -1,0 +1,7 @@
+{
+  "parent": "ars_nouveau:block/volcanic_sourcelink",
+  "textures": {
+    "1": "ars_arche:block/water_sourcelink",
+    "particle": "ars_arche:block/water_sourcelink"
+  }
+}

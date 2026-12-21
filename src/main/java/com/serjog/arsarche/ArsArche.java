@@ -3,6 +3,8 @@ package com.serjog.arsarche;
 import com.hollingsworth.arsnouveau.setup.registry.CreativeTabRegistry;
 import com.serjog.arsarche.water.WaterJarBlock;
 import com.serjog.arsarche.water.WaterJarBlockEntity;
+import com.serjog.arsarche.water.WaterSourcelinkBlock;
+import com.serjog.arsarche.water.WaterSourcelinkBlockEntity;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -25,9 +27,13 @@ public class ArsArche {
     public static final DeferredBlock<WaterJarBlock> WATER_JAR = BLOCKS.registerBlock("water_jar", WaterJarBlock::new, WaterJarBlock.PROPERTIES);
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WaterJarBlockEntity>> WATER_JAR_ENTITY = BLOCK_ENTITIES.register("water_jar",
             () -> BlockEntityType.Builder.of(WaterJarBlockEntity::new, WATER_JAR.get()).build(null));
+    public static final DeferredBlock<WaterSourcelinkBlock> WATER_SOURCELINK = BLOCKS.registerBlock("water_sourcelink", WaterSourcelinkBlock::new, WaterSourcelinkBlock.PROPERTIES);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WaterSourcelinkBlockEntity>> WATER_SOURCELINK_ENTITY = BLOCK_ENTITIES.register("water_sourcelink",
+            () -> BlockEntityType.Builder.of(WaterSourcelinkBlockEntity::new, WATER_SOURCELINK.get()).build(null));
 
     static {
         ITEMS.registerSimpleBlockItem(WATER_JAR);
+        ITEMS.registerSimpleBlockItem(WATER_SOURCELINK);
     }
 
     public ArsArche(IEventBus modEventBus) {
@@ -40,6 +46,7 @@ public class ArsArche {
     private static void addToCreativeTab(BuildCreativeModeTabContentsEvent event) {
         if (event.getTab() == CreativeTabRegistry.BLOCKS.get()) {
             event.accept(WATER_JAR);
+            event.accept(WATER_SOURCELINK);
         }
     }
 }
