@@ -32,7 +32,7 @@ public class ElementJarBlockEntity extends BlockEntity {
         return Math.min(amount / 1000 + 1, 11);
     }
 
-    /** Gives up to amount of element's Source to that element's jars within range of from, nearest first. Returns how much was given. */
+    /** Gives up to amount of element's Source to that element's jars within range of from, nearest first, with an orb to each. Returns how much was given. */
     public static int fillNearbyJars(ServerLevel level, BlockPos from, Element element, int range, int amount) {
         List<ElementJarBlockEntity> jars = StreamSupport.stream(BlockPos.betweenClosed(from.offset(-range, -range, -range), from.offset(range, range, range)).spliterator(), false)
                 .map(p -> level.getBlockEntity(p) instanceof ElementJarBlockEntity jar && jar.element == element ? jar : null)
@@ -45,8 +45,7 @@ public class ElementJarBlockEntity extends BlockEntity {
             int added = jar.addSource(amount - given);
             if (added > 0) {
                 given += added;
-                BlockPos p = jar.getBlockPos();
-                level.sendParticles(element.particle(), p.getX() + 0.5, p.getY() + 1.0, p.getZ() + 0.5, 8, 0.2, 0.1, 0.2, 0.0);
+                element.orb(level, from, jar.getBlockPos());
             }
         }
         return given;

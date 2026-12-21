@@ -1,5 +1,9 @@
 package com.serjog.arsarche.element;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
@@ -11,6 +15,7 @@ public class ElementSourcelinkBlockEntity extends BlockEntity {
     public static final int INTERVAL_TICKS = 100;   // Same cadence Ars sourcelinks use to push Source.
     public static final int SOURCE_RANGE = 2;       // 5x3x5 area around the sourcelink.
     public static final int JAR_RANGE = 5;          // Same as Ars sourcelinks.
+    private static final int ORBS_IN = 3;            // Orbs from source blocks into the sourcelink per pulse; more is just noise.
 
     public final Element element;
 
@@ -21,19 +26,20 @@ public class ElementSourcelinkBlockEntity extends BlockEntity {
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, ElementSourcelinkBlockEntity link) {
         if (level.getGameTime() % INTERVAL_TICKS != 0 || !(level instanceof ServerLevel server)) return;
-        int sources = countSources(level, pos, link.element);
-        if (sources == 0) return;
-        int given = ElementJarBlockEntity.fillNearbyJars(server, pos, link.element, JAR_RANGE, sources * link.element.config().sourcelinkPerBlock().getAsInt());
+        List<BlockPos> sources = findSources(level, pos, link.element);
+        if (sources.isEmpty()) return;
+        int given = ElementJarBlockEntity.fillNearbyJars(server, pos, link.element, JAR_RANGE, sources.size() * link.element.config().sourcelinkPerBlock().getAsInt());
         if (given > 0) {
-            server.sendParticles(link.element.particle(), pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 12, 0.3, 0.1, 0.3, 0.0);
+            Util.shuffle(sources, level.random);
+            sources.stream().limit(ORBS_IN).forEach(p -> link.element.orb(server, p, pos));
         }
     }
 
-    static int countSources(Level level, BlockPos pos, Element element) {
-        int count = 0;
+    static List<BlockPos> findSources(Level level, BlockPos pos, Element element) {
+        List<BlockPos> found = new ArrayList<>();
         for (BlockPos p : BlockPos.betweenClosed(pos.offset(-SOURCE_RANGE, -1, -SOURCE_RANGE), pos.offset(SOURCE_RANGE, 1, SOURCE_RANGE))) {
-            if (element.isSource(level.getBlockState(p))) count++;
+            if (element.isSource(level.getBlockState(p))) found.add(p.immutable());
         }
-        return count;
+        return found;
     }
 }

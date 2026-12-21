@@ -78,7 +78,7 @@ public class EffectSiphon extends AbstractEffect {
             level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
         }
         chunk.setUnsaved(true);
-        level.sendParticles(element().particle(), pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 10, 0.3, 0.3, 0.3, 0.02);
+        element().burst(level, pos);
         return given;
     }
 

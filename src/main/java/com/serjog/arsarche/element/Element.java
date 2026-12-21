@@ -1,10 +1,15 @@
 package com.serjog.arsarche.element;
 
 import com.hollingsworth.arsnouveau.api.spell.SpellSchool;
+import com.hollingsworth.arsnouveau.client.particle.ParticleColor;
+import com.hollingsworth.arsnouveau.client.particle.ParticleUtil;
+import com.hollingsworth.arsnouveau.common.network.Networking;
+import com.hollingsworth.arsnouveau.common.network.PacketANEffect;
 import com.serjog.arsarche.ArsArche;
 
-import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
@@ -17,9 +22,9 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  * @param id          used in block, tag, glyph and config names (e.g. "water" -> water_jar, ars_arche:water_sources)
  * @param name        display name ("Water")
  * @param sourceBlock what the Source is drawn from, for descriptions ("water", "lava")
- * @param particle    shown where Source is drawn and received
+ * @param color       of its Ars-style particles
  */
-public record Element(String id, String name, String sourceBlock, SpellSchool school, ParticleOptions particle, Config config) {
+public record Element(String id, String name, String sourceBlock, SpellSchool school, ParticleColor color, Config config) {
 
     /** Balance numbers from config/ars_arche-common.toml. */
     public record Config(ModConfigSpec.IntValue sourcelinkPerBlock, ModConfigSpec.IntValue siphonPerUse, ModConfigSpec.IntValue siphonUsesPerBlock) {}
@@ -32,5 +37,15 @@ public record Element(String id, String name, String sourceBlock, SpellSchool sc
     /** Tagged blocks count; a fluid only as a full source block, so flowing fluid never does. */
     public boolean isSource(BlockState state) {
         return state.is(sources()) && (state.getFluidState().isEmpty() || state.getFluidState().isSource());
+    }
+
+    /** Ars-style glowing orb flying from one block to another, like Ars sourcelinks sending Source to jars. */
+    public void orb(ServerLevel level, BlockPos from, BlockPos to) {
+        ParticleUtil.spawnFollowProjectile(level, from, to, color);
+    }
+
+    /** Ars-style burst of glow particles above a block, where Source is drawn. */
+    public void burst(ServerLevel level, BlockPos pos) {
+        Networking.sendToNearbyClient(level, pos, new PacketANEffect(PacketANEffect.EffectType.BURST, pos, color));
     }
 }
