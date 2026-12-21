@@ -2,19 +2,23 @@ package com.serjog.arsarche;
 
 import com.hollingsworth.arsnouveau.api.registry.GlyphRegistry;
 import com.hollingsworth.arsnouveau.setup.registry.CreativeTabRegistry;
-import com.serjog.arsarche.water.EffectWaterSiphon;
-import com.serjog.arsarche.water.WaterJarBlock;
-import com.serjog.arsarche.water.WaterJarBlockEntity;
-import com.serjog.arsarche.water.WaterSourcelinkBlock;
-import com.serjog.arsarche.water.WaterSourcelinkBlockEntity;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
 import com.mojang.serialization.Codec;
+import com.serjog.arsarche.element.Element;
+import com.serjog.arsarche.element.ElementJarBlock;
+import com.serjog.arsarche.element.ElementJarBlockEntity;
+import com.serjog.arsarche.element.ElementSourcelinkBlock;
+import com.serjog.arsarche.element.ElementSourcelinkBlockEntity;
+import com.serjog.arsarche.element.Elements;
 
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -37,38 +41,52 @@ public class ArsArche {
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, MODID);
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, MODID);
 
-    /** Per chunk: how many times the Water Siphon glyph used each water block (key: BlockPos.asLong). Saved with the chunk. */
+    /** Per chunk: how many times a siphon glyph used each source block (key: BlockPos.asLong). Saved with the chunk. */
     public static final Supplier<AttachmentType<Map<Long, Integer>>> SIPHON_USES = ATTACHMENTS.register("siphon_uses",
             () -> AttachmentType.<Map<Long, Integer>>builder(() -> new HashMap<>())
                     .serialize(Codec.unboundedMap(Codec.STRING.xmap(Long::parseLong, String::valueOf), Codec.INT).xmap(HashMap::new, m -> m), m -> !m.isEmpty())
                     .build());
 
-    public static final DeferredBlock<WaterJarBlock> WATER_JAR = BLOCKS.registerBlock("water_jar", WaterJarBlock::new, WaterJarBlock.PROPERTIES);
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WaterJarBlockEntity>> WATER_JAR_ENTITY = BLOCK_ENTITIES.register("water_jar",
-            () -> BlockEntityType.Builder.of(WaterJarBlockEntity::new, WATER_JAR.get()).build(null));
-    public static final DeferredBlock<WaterSourcelinkBlock> WATER_SOURCELINK = BLOCKS.registerBlock("water_sourcelink", WaterSourcelinkBlock::new, WaterSourcelinkBlock.PROPERTIES);
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WaterSourcelinkBlockEntity>> WATER_SOURCELINK_ENTITY = BLOCK_ENTITIES.register("water_sourcelink",
-            () -> BlockEntityType.Builder.of(WaterSourcelinkBlockEntity::new, WATER_SOURCELINK.get()).build(null));
+    private static final List<ElementBlocks> ELEMENT_BLOCKS = new ArrayList<>();
 
-    static {
-        ITEMS.registerSimpleBlockItem(WATER_JAR);
-        ITEMS.registerSimpleBlockItem(WATER_SOURCELINK);
+    /** An element's registered jar and sourcelink (ids &lt;element&gt;_jar, &lt;element&gt;_sourcelink). */
+    public record ElementBlocks(Element element,
+                                DeferredBlock<ElementJarBlock> jar,
+                                DeferredHolder<BlockEntityType<?>, BlockEntityType<ElementJarBlockEntity>> jarEntity,
+                                DeferredBlock<ElementSourcelinkBlock> sourcelink,
+                                DeferredHolder<BlockEntityType<?>, BlockEntityType<ElementSourcelinkBlockEntity>> sourcelinkEntity) {}
+
+    public static ElementBlocks registerElement(Element element) {
+        String jarId = element.id() + "_jar", linkId = element.id() + "_sourcelink";
+        DeferredHolder<BlockEntityType<?>, BlockEntityType<ElementJarBlockEntity>> jarEntity = DeferredHolder.create(Registries.BLOCK_ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MODID, jarId));
+        DeferredHolder<BlockEntityType<?>, BlockEntityType<ElementSourcelinkBlockEntity>> linkEntity = DeferredHolder.create(Registries.BLOCK_ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MODID, linkId));
+        DeferredBlock<ElementJarBlock> jar = BLOCKS.registerBlock(jarId, p -> new ElementJarBlock(element, jarEntity, p), ElementJarBlock.PROPERTIES);
+        DeferredBlock<ElementSourcelinkBlock> link = BLOCKS.registerBlock(linkId, p -> new ElementSourcelinkBlock(element, linkEntity, p), ElementSourcelinkBlock.PROPERTIES);
+        BLOCK_ENTITIES.register(jarId, () -> BlockEntityType.Builder.of(ElementJarBlockEntity::new, jar.get()).build(null));
+        BLOCK_ENTITIES.register(linkId, () -> BlockEntityType.Builder.of(ElementSourcelinkBlockEntity::new, link.get()).build(null));
+        ITEMS.registerSimpleBlockItem(jar);
+        ITEMS.registerSimpleBlockItem(link);
+        ElementBlocks blocks = new ElementBlocks(element, jar, jarEntity, link, linkEntity);
+        ELEMENT_BLOCKS.add(blocks);
+        return blocks;
     }
 
     public ArsArche(IEventBus modEventBus, ModContainer modContainer) {
-        modContainer.registerConfig(ModConfig.Type.COMMON, ArsArcheConfig.SPEC);
+        GlyphRegistry.registerSpell(Elements.WATER_SIPHON); // Also loads Elements, which registers every element's blocks and config.
+        modContainer.registerConfig(ModConfig.Type.COMMON, ArsArcheConfig.spec());
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITIES.register(modEventBus);
         ATTACHMENTS.register(modEventBus);
-        GlyphRegistry.registerSpell(EffectWaterSiphon.INSTANCE);
         modEventBus.addListener(ArsArche::addToCreativeTab);
     }
 
     private static void addToCreativeTab(BuildCreativeModeTabContentsEvent event) {
         if (event.getTab() == CreativeTabRegistry.BLOCKS.get()) {
-            event.accept(WATER_JAR);
-            event.accept(WATER_SOURCELINK);
+            for (ElementBlocks blocks : ELEMENT_BLOCKS) {
+                event.accept(blocks.jar());
+                event.accept(blocks.sourcelink());
+            }
         }
     }
 }

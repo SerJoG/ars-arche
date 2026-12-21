@@ -23,7 +23,10 @@ jobs:
 
       # Dedicated game-test server with KubeJS (dev-only dependency) and the test script.
       - name: Run GameTests on a server
-        run: ./gradlew runGameTestServer
+        # The server can exit 0 even when the mod fails to load, so require the pass line.
+        run: |
+          ./gradlew runGameTestServer | tee gametest.log
+          grep -q "required tests passed" gametest.log
 
       - name: Stage mods for the test client
         run: |

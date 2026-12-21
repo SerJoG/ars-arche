@@ -1,6 +1,7 @@
-package com.serjog.arsarche.water;
+package com.serjog.arsarche.element;
 
 import java.util.List;
+import java.util.function.Supplier;
 import java.util.stream.Stream;
 
 import com.hollingsworth.arsnouveau.common.items.data.BlockFillContents;
@@ -18,23 +19,22 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
-import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** Stores Water Source. Deliberately not an Ars ISourceTile, so Ars Source can never flow in or out. */
-public class WaterJarBlock extends BaseEntityBlock {
+/** Stores one element's Source. Deliberately not an Ars ISourceTile, so Ars Source can never flow in or out. */
+public class ElementJarBlock extends BaseEntityBlock {
     public static final BlockBehaviour.Properties PROPERTIES = BlockBehaviour.Properties.of()
-            .sound(SoundType.STONE).strength(2.0f, 6.0f).mapColor(MapColor.WATER).noOcclusion();
+            .sound(SoundType.STONE).strength(2.0f, 6.0f).noOcclusion();
     public static final IntegerProperty FILL = IntegerProperty.create("fill", 0, 11);
-    private static final MapCodec<WaterJarBlock> CODEC = simpleCodec(WaterJarBlock::new);
-    // Same shape as Ars Nouveau's Source Jar, whose model this jar reuses.
+    // Same shape as Ars Nouveau's Source Jar, whose model the jars reuse.
     private static final VoxelShape SHAPE = Stream.of(
             Block.box(4, 13, 4, 12, 14, 12),
             Block.box(2, 0, 2, 14, 2, 14),
@@ -42,14 +42,19 @@ public class WaterJarBlock extends BaseEntityBlock {
             Block.box(3, 14, 3, 13, 16, 13)
     ).reduce((a, b) -> Shapes.join(a, b, BooleanOp.OR)).get();
 
-    public WaterJarBlock(BlockBehaviour.Properties properties) {
+    public final Element element;
+    final Supplier<BlockEntityType<ElementJarBlockEntity>> entityType;
+
+    public ElementJarBlock(Element element, Supplier<BlockEntityType<ElementJarBlockEntity>> entityType, BlockBehaviour.Properties properties) {
         super(properties);
+        this.element = element;
+        this.entityType = entityType;
         registerDefaultState(defaultBlockState().setValue(FILL, 0));
     }
 
     @Override
     protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
+        return MapCodec.unit(this); // Built with an element, not from properties alone.
     }
 
     @Override
@@ -59,12 +64,12 @@ public class WaterJarBlock extends BaseEntityBlock {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return defaultBlockState().setValue(FILL, WaterJarBlockEntity.fillLevel(BlockFillContents.get(context.getItemInHand())));
+        return defaultBlockState().setValue(FILL, ElementJarBlockEntity.fillLevel(BlockFillContents.get(context.getItemInHand())));
     }
 
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return new WaterJarBlockEntity(pos, state);
+        return new ElementJarBlockEntity(pos, state);
     }
 
     @Override
@@ -80,7 +85,7 @@ public class WaterJarBlock extends BaseEntityBlock {
     // shortcut: the jar item always looks empty and the tooltip shows the %, register a client item property (like Ars's "source") if the look matters.
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        int percent = BlockFillContents.get(stack) * 100 / WaterJarBlockEntity.CAPACITY;
-        tooltip.add(Component.translatable("ars_arche.water_jar.fullness", percent));
+        int percent = BlockFillContents.get(stack) * 100 / ElementJarBlockEntity.CAPACITY;
+        tooltip.add(Component.translatable("ars_arche.jar.fullness", percent));
     }
 }

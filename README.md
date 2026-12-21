@@ -13,19 +13,19 @@ Everything below works with plain datapacks and with [KubeJS](https://kubejs.com
 
 ### Config
 
-`config/ars_arche-common.toml`:
+`config/ars_arche-common.toml`, one section per element (`[water]`, ...):
 
-| Key | Default | Meaning |
+| Key | Water default | Meaning |
 |---|---|---|
-| `water.sourcelinkPerWaterBlock` | 50 | Water Source per still water block, every 5 seconds |
-| `water.siphonPerUse` | 100 | Water Source per Water Siphon use of a water block |
-| `water.siphonUsesPerWaterBlock` | 3 | Uses before the water block is drained |
+| `sourcelinkPerBlock` | 50 | Source per source block in range, every 5 seconds |
+| `siphonPerUse` | 100 | Source per siphon glyph use of a source block |
+| `siphonUsesPerBlock` | 3 | Uses before the source block is drained |
 
-The glyph's mana cost and tier are in Ars Nouveau's own glyph config.
+The glyphs' mana cost and tier are in Ars Nouveau's own glyph config.
 
 ### Tags
 
-`ars_arche:water_sources` (block tag): blocks that feed the Water Sourcelink and the Water Siphon. Contains `minecraft:water`. A fluid counts only as a full source block, never flowing.
+`ars_arche:<element>_sources` (block tags): blocks that feed that element's sourcelink and siphon glyph. `ars_arche:water_sources` contains `minecraft:water`. A fluid counts only as a full source block, never flowing.
 
 ```js
 // kubejs/server_scripts/water_sources.js
@@ -53,10 +53,10 @@ ServerEvents.recipes(event => {
 
 ### Java API
 
-Public static entry points, usable from other mods or KubeJS (`Java.loadClass`):
-- `com.serjog.arsarche.water.WaterJarBlockEntity.fillNearbyJars(ServerLevel, BlockPos, int range, int amount)`
-- `com.serjog.arsarche.water.EffectWaterSiphon.siphon(ServerLevel, BlockPos)`
-- `com.serjog.arsarche.water.WaterSource.isStillWater(BlockState)`
+Usable from other mods or KubeJS (`Java.loadClass`), with an element from `com.serjog.arsarche.element.Elements` (e.g. `Elements.WATER`):
+- `ElementJarBlockEntity.fillNearbyJars(ServerLevel, BlockPos, Element, int range, int amount)`
+- `Elements.WATER_SIPHON.siphon(ServerLevel, BlockPos)`
+- `Element.isSource(BlockState)`
 
 ## Development
 

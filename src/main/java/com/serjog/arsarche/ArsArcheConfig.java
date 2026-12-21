@@ -1,22 +1,33 @@
 package com.serjog.arsarche;
 
+import com.serjog.arsarche.element.Element;
+
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-/** Balance numbers modpacks may want to change (config/ars_arche-common.toml). */
+/** Balance numbers modpacks may want to change (config/ars_arche-common.toml), one section per element. */
 public final class ArsArcheConfig {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
-    public static final ModConfigSpec.IntValue SOURCELINK_PER_WATER_BLOCK = BUILDER
-            .comment("Water Source a Water Sourcelink makes per still water block in range, every 5 seconds.")
-            .defineInRange("water.sourcelinkPerWaterBlock", 50, 0, 10000);
-    public static final ModConfigSpec.IntValue SIPHON_PER_USE = BUILDER
-            .comment("Water Source the Water Siphon glyph gives per use of a water block.")
-            .defineInRange("water.siphonPerUse", 100, 0, 10000);
-    public static final ModConfigSpec.IntValue SIPHON_USES_PER_WATER_BLOCK = BUILDER
-            .comment("Water Siphon uses before a water block is drained.")
-            .defineInRange("water.siphonUsesPerWaterBlock", 3, 1, 1000);
+    public static Element.Config element(String id, int sourcelinkPerBlock, int siphonPerUse, int siphonUsesPerBlock) {
+        BUILDER.push(id);
+        var config = new Element.Config(
+                BUILDER.comment("Source a sourcelink makes per " + id + " source block in range, every 5 seconds.")
+                        .defineInRange("sourcelinkPerBlock", sourcelinkPerBlock, 0, 10000),
+                BUILDER.comment("Source the siphon glyph gives per use of a source block.")
+                        .defineInRange("siphonPerUse", siphonPerUse, 0, 10000),
+                BUILDER.comment("Siphon glyph uses before a source block is drained.")
+                        .defineInRange("siphonUsesPerBlock", siphonUsesPerBlock, 1, 1000));
+        BUILDER.pop();
+        return config;
+    }
 
-    static final ModConfigSpec SPEC = BUILDER.build();
+    // Built on first use, after Elements has defined every element's section.
+    private static ModConfigSpec spec;
+
+    static ModConfigSpec spec() {
+        if (spec == null) spec = BUILDER.build();
+        return spec;
+    }
 
     private ArsArcheConfig() {}
 }

@@ -138,6 +138,8 @@ dependencies {
 
     // KubeJS in the dev game only, to test pack scripts (#9). Not a dependency of the mod.
     localRuntime "dev.latvian.mods:kubejs-neoforge:${kubejs_version}"
+    // KubeJS needs JEI >= 19.25.0.322; Ars Nouveau alone pulls an older one.
+    localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
 
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime

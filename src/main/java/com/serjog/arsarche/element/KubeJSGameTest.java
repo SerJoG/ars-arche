@@ -1,4 +1,4 @@
-package com.serjog.arsarche.water;
+package com.serjog.arsarche.element;
 
 import com.serjog.arsarche.ArsArche;
 
@@ -19,7 +19,7 @@ public class KubeJSGameTest {
             helper.succeed(); // The CI client run has no KubeJS; the game-test server run does.
             return;
         }
-        helper.assertTrue(WaterSource.isStillWater(Blocks.BLUE_ICE.defaultBlockState()), "blue ice added to ars_arche:water_sources by the KubeJS test script");
+        helper.assertTrue(Elements.WATER.isSource(Blocks.BLUE_ICE.defaultBlockState()), "blue ice added to ars_arche:water_sources by the KubeJS test script");
         helper.succeed();
     }
 }

@@ -1,7 +1,8 @@
-package com.serjog.arsarche.water;
+package com.serjog.arsarche.element;
+
+import java.util.function.Supplier;
 
 import com.mojang.serialization.MapCodec;
-import com.serjog.arsarche.ArsArche;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
@@ -13,25 +14,28 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.MapColor;
 
-public class WaterSourcelinkBlock extends BaseEntityBlock {
+public class ElementSourcelinkBlock extends BaseEntityBlock {
     public static final BlockBehaviour.Properties PROPERTIES = BlockBehaviour.Properties.of()
-            .sound(SoundType.STONE).strength(2.0f, 6.0f).mapColor(MapColor.WATER).noOcclusion();
-    private static final MapCodec<WaterSourcelinkBlock> CODEC = simpleCodec(WaterSourcelinkBlock::new);
+            .sound(SoundType.STONE).strength(2.0f, 6.0f).noOcclusion();
 
-    public WaterSourcelinkBlock(BlockBehaviour.Properties properties) {
+    public final Element element;
+    final Supplier<BlockEntityType<ElementSourcelinkBlockEntity>> entityType;
+
+    public ElementSourcelinkBlock(Element element, Supplier<BlockEntityType<ElementSourcelinkBlockEntity>> entityType, BlockBehaviour.Properties properties) {
         super(properties);
+        this.element = element;
+        this.entityType = entityType;
     }
 
     @Override
     protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
+        return MapCodec.unit(this); // Built with an element, not from properties alone.
     }
 
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return new WaterSourcelinkBlockEntity(pos, state);
+        return new ElementSourcelinkBlockEntity(pos, state);
     }
 
     @Override
@@ -41,6 +45,6 @@ public class WaterSourcelinkBlock extends BaseEntityBlock {
 
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return level.isClientSide ? null : createTickerHelper(type, ArsArche.WATER_SOURCELINK_ENTITY.get(), WaterSourcelinkBlockEntity::serverTick);
+        return level.isClientSide ? null : createTickerHelper(type, entityType.get(), ElementSourcelinkBlockEntity::serverTick);
     }
 }
