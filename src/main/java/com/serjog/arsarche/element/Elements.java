@@ -42,10 +42,13 @@ public final class Elements {
             Shapes.or(Block.box(2.5, 0, 2.5, 13.5, 2, 13.5), Block.box(3.5, 2, 3.5, 12.5, 7, 12.5), Block.box(5, 7, 5, 11, 10, 11),
                     Block.box(3.5, 10, 3.5, 12.5, 13, 12.5), Block.box(2.5, 13, 2.5, 13.5, 15, 13.5),
                     Block.box(1.5, 0.5, 7, 2.5, 14, 9), Block.box(13.5, 0.5, 7, 14.5, 14, 9)),
-            Shapes.block(), // shortcut: placeholder until the Earth Sourcelink (#24) has its model.
+            // Standing stones of models/block/earth_sourcelink: base, three stones with caps, floating core.
+            Shapes.or(Block.box(1, 0, 1, 15, 2.5, 15), Block.box(2, 2.5, 2, 6, 13.5, 6), Block.box(10, 2.5, 2.5, 14, 11.5, 6.5),
+                    Block.box(5.5, 2.5, 10, 10.5, 15, 14), Block.box(6.5, 6, 5.5, 9.5, 9, 8.5)),
             JarAmbient.ORBIT, 0, ArsArcheConfig.element("earth", 50, 100));
     public static final ArsArche.JarBlocks EARTH_JAR = ArsArche.registerJar(EARTH);
     public static final ArsArche.JarBlocks CREATIVE_EARTH_JAR = ArsArche.registerCreativeJar(EARTH);
+    public static final ArsArche.SourcelinkBlocks EARTH_SOURCELINK = ArsArche.registerSourcelink(EARTH);
 
     /** Every glyph of the mod, for the creative tab. */
     public static final java.util.List<EffectSiphon> GLYPHS = java.util.List.of(WATER_SIPHON, FIRE_SIPHON);

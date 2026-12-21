@@ -14,6 +14,7 @@ An [Ars Nouveau](https://github.com/baileyholl/Ars-Nouveau) addon for NeoForge 1
 
 **Earth** (in progress):
 - **Earth Jar**: stores Earth Source.
+- **Earth Sourcelink**: standing stones that make Earth Source from grass blocks nearby and keep them.
 
 Every element also has a **Creative Jar** (always full, gives and takes any amount). Everything is in the **Ars Arche** creative tab.
 
@@ -36,7 +37,7 @@ Client: `config/ars_arche-client.toml` → `ambientJarParticles` (default `true`
 
 ### Tags
 
-`ars_arche:<element>_sources` (block tags): blocks that feed that element's sourcelink and siphon glyph. `ars_arche:water_sources` contains `minecraft:water`, `ars_arche:fire_sources` contains `minecraft:lava`. A fluid counts only as a full source block, never flowing.
+`ars_arche:<element>_sources` (block tags): blocks that feed that element's sourcelink and siphon glyph. `ars_arche:water_sources` contains `minecraft:water`, `ars_arche:fire_sources` contains `minecraft:lava`, `ars_arche:earth_sources` contains `minecraft:grass_block`. A fluid counts only as a full source block, never flowing.
 
 ```js
 // kubejs/server_scripts/water_sources.js

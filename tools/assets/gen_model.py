@@ -49,6 +49,25 @@ DESIGNS = {
             ([12.5, 15.5, 12.5], [14, 16.5, 14], 'gold'),
         ],
     },
+    # Standing stones: a purple base topped with living moss, three purple stones of different heights with gold bands
+    # and caps, and a floating Earth core between them.
+    'earth_sourcelink': {
+        'textures': {'core': 'ars_arche:block/earth_source_still'},
+        'parts': [
+            ([1, 0, 1], [15, 2, 15], 'purple'),               # base
+            ([1.5, 2, 1.5], [14.5, 2.5, 14.5], '#core'),      # moss
+            ([2.5, 2.5, 2.5], [5.5, 13, 5.5], 'purple'),      # stones
+            ([10.5, 2.5, 3], [13.5, 11, 6], 'purple'),
+            ([6, 2.5, 10.5], [10, 14.5, 13.5], 'purple'),
+            ([2.25, 7, 2.25], [5.75, 7.5, 5.75], 'gold'),     # bands
+            ([10.25, 6, 2.75], [13.75, 6.5, 6.25], 'gold'),
+            ([5.75, 8, 10.25], [10.25, 8.5, 13.75], 'gold'),
+            ([2, 13, 2], [6, 13.5, 6], 'gold'),               # caps
+            ([10, 11, 2.5], [14, 11.5, 6.5], 'gold'),
+            ([5.5, 14.5, 10], [10.5, 15, 14], 'gold'),
+            ([6.5, 6, 5.5], [9.5, 9, 8.5], '#core'),          # floating core
+        ],
+    },
 }
 
 def face_dims(frm, to, face):
