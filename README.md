@@ -32,6 +32,9 @@ An [Ars Nouveau](https://github.com/baileyholl/Ars-Nouveau) addon for NeoForge 1
 - **Lightning Sourcelink**: a storm pylon. A real lightning strike on a lightning rod within 4 blocks gives it a big burst of Lightning Source (2500 by default); rods alone give nothing.
 - **Lightning Siphon** glyph: cast on a lightning rod during a thunderstorm to draw Lightning Source from the storm; the rod is kept but then cools down (30 s by default).
 
+**Wind** (in progress):
+- **Wind Jar**: stores Wind Source; a glass drum under a weathervane, with a breeze whirling around it.
+
 Every element also has a **Creative Jar** (always full, gives and takes any amount). Everything is in the **Ars Arche** creative tab.
 
 ## For modpacks

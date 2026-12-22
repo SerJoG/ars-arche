@@ -89,6 +89,17 @@ public enum JarAmbient {
             }
         }
     },
+    /** A breeze whirling around the jar: pale motes spiralling up, with the odd little gust. */
+    GUSTS {
+        @Override
+        void spawn(Element element, Level level, BlockPos pos, RandomSource random) {
+            double a = random.nextDouble() * Math.PI * 2, r = 0.5;
+            double x = pos.getX() + 0.5 + Math.cos(a) * r, y = pos.getY() + 0.1 + random.nextDouble() * 0.6, z = pos.getZ() + 0.5 + Math.sin(a) * r;
+            // Tangential push, so the motes circle the jar while rising.
+            level.addParticle(GlowParticleData.createData(element.color(), 0.1f, 0.6f, 30), x, y, z, -Math.sin(a) * 0.04, 0.015, Math.cos(a) * 0.04);
+            if (random.nextInt(12) == 0) level.addParticle(ParticleTypes.SMALL_GUST, x, y, z, 0, 0, 0);
+        }
+    },
     /** Dirt and stone chunks orbiting the jar like an asteroid ring. */
     ORBIT {
         private static final BlockState[] CHUNKS = {Blocks.DIRT.defaultBlockState(), Blocks.COARSE_DIRT.defaultBlockState(),

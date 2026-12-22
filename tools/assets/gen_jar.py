@@ -117,6 +117,25 @@ DESIGNS = {
         'creative_liquid': [([5, 2.5, 5], [11, 12, 11])],
         'size': 128,
     },
+    # Weathervane drum: purple base with gold trim, a wide glass drum with a gold rim, a stepped purple roof, and a
+    # gold weathervane (pole, arrow, tail fin) on top.
+    'wind': {
+        'parts': [
+            ([2.5, 0, 2.5], [13.5, 1.5, 13.5], 'purple'),  # base
+            ([3, 1.5, 3], [13, 2, 13], 'gold'),            # trim
+            ([3, 2, 3], [13, 10, 13], 'glass'),            # drum
+            ([2.5, 10, 2.5], [13.5, 11, 13.5], 'gold'),    # rim
+            ([4, 11, 4], [12, 12, 12], 'purple'),          # roof
+            ([5.5, 12, 5.5], [10.5, 13, 10.5], 'purple'),
+            ([7.5, 13, 7.5], [8.5, 15, 8.5], 'gold'),      # weathervane: pole, shaft, head, fin
+            ([5, 14.5, 7.75], [11, 15, 8.25], 'gold'),
+            ([10.5, 14, 7.5], [12, 15.5, 8.5], 'gold'),
+            ([4, 14.5, 7.5], [5, 16, 8.5], 'gold'),
+        ],
+        'liquid': ([3.5, 3.5], [12.5, 12.5], 2, 10),
+        'creative_liquid': [([3.5, 2, 3.5], [12.5, 10, 12.5])],
+        'size': 128,
+    },
 }
 PARTS = DESIGNS[ELEMENT]['parts']
 SIZE = DESIGNS[ELEMENT].get('size', 64)  # texture sheet size; big designs need more room

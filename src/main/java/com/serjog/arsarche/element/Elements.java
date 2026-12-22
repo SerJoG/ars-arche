@@ -97,6 +97,14 @@ public final class Elements {
     public static final net.neoforged.neoforge.common.ModConfigSpec.IntValue LIGHTNING_ROD_COOLDOWN = ArsArcheConfig.lightningRodCooldown();
     public static final EffectSiphon LIGHTNING_SIPHON = new EffectLightningSiphon();
 
+    public static final Element WIND = new Element("wind", "Wind", "air", SpellSchools.ELEMENTAL_AIR, new ParticleColor(200, 235, 225),
+            // Weathervane drum of models/block/wind_jar: base, drum with rim, roof, weathervane.
+            Shapes.or(Block.box(2.5, 0, 2.5, 13.5, 11, 13.5), Block.box(4, 11, 4, 12, 13, 12), Block.box(4, 13, 7.5, 12, 16, 8.5)),
+            Shapes.block(), // shortcut: placeholder until the Wind Sourcelink (#40) has its model.
+            JarAmbient.GUSTS, 0, 0, ArsArcheConfig.element("wind", 50, 100));
+    public static final ArsArche.JarBlocks WIND_JAR = ArsArche.registerJar(WIND);
+    public static final ArsArche.JarBlocks CREATIVE_WIND_JAR = ArsArche.registerCreativeJar(WIND);
+
     /** Every glyph of the mod, for the creative tab. */
     public static final java.util.List<EffectSiphon> GLYPHS = java.util.List.of(WATER_SIPHON, FIRE_SIPHON, EARTH_SIPHON, LIGHT_SIPHON, DARKNESS_SIPHON, LIGHTNING_SIPHON);
 
