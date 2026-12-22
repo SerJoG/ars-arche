@@ -68,6 +68,35 @@ DESIGNS = {
             ([6.5, 6, 5.5], [9.5, 9, 8.5], '#core'),          # floating core
         ],
     },
+    # Shrine: a purple base with gold trim and a dais, four purple columns with gold capitals holding a gold ring,
+    # and a floating star of Light at the centre.
+    'light_sourcelink': {
+        'textures': {'core': 'ars_arche:block/light_source_still'},
+        'parts': [
+            ([1, 0, 1], [15, 2, 15], 'purple'),               # base
+            ([1.5, 2, 1.5], [14.5, 2.5, 14.5], 'gold'),       # trim
+            ([4, 2.5, 4], [12, 4, 12], 'purple'),             # dais
+            ([2, 2.5, 2], [4, 12, 4], 'purple'),              # columns
+            ([12, 2.5, 2], [14, 12, 4], 'purple'),
+            ([2, 2.5, 12], [4, 12, 14], 'purple'),
+            ([12, 2.5, 12], [14, 12, 14], 'purple'),
+            ([1.5, 12, 1.5], [4.5, 13, 4.5], 'gold'),         # capitals
+            ([11.5, 12, 1.5], [14.5, 13, 4.5], 'gold'),
+            ([1.5, 12, 11.5], [4.5, 13, 14.5], 'gold'),
+            ([11.5, 12, 11.5], [14.5, 13, 14.5], 'gold'),
+            ([1.5, 13, 1.5], [14.5, 14, 2.5], 'gold'),        # ring
+            ([1.5, 13, 13.5], [14.5, 14, 14.5], 'gold'),
+            ([1.5, 13, 2.5], [2.5, 14, 13.5], 'gold'),
+            ([13.5, 13, 2.5], [14.5, 14, 13.5], 'gold'),
+            ([6, 6.5, 6], [10, 10.5, 10], '#core'),           # star: body and six points
+            ([7, 10.5, 7], [9, 12, 9], '#core'),
+            ([7, 5, 7], [9, 6.5, 9], '#core'),
+            ([4.5, 7.5, 7], [6, 9.5, 9], '#core'),
+            ([10, 7.5, 7], [11.5, 9.5, 9], '#core'),
+            ([7, 7.5, 4.5], [9, 9.5, 6], '#core'),
+            ([7, 7.5, 10], [9, 9.5, 11.5], '#core'),
+        ],
+    },
 }
 
 def face_dims(frm, to, face):

@@ -55,10 +55,15 @@ public final class Elements {
             // Orb on a stand: pedestal, stem, cradle, glass orb, cap and spire of models/block/light_jar; always glows a little, fully when full.
             Shapes.or(Block.box(4, 0, 4, 12, 1.5, 12), Block.box(6.5, 1.5, 6.5, 9.5, 3, 9.5), Block.box(3, 3, 3, 13, 3.5, 13),
                     Block.box(2.5, 3.5, 2.5, 13.5, 12.5, 13.5), Block.box(5, 12.5, 5, 11, 13.5, 11), Block.box(7.5, 13.5, 7.5, 8.5, 16, 8.5)),
-            Shapes.block(), // shortcut: placeholder until the Light Sourcelink (#28) has its model.
+            // Shrine of models/block/light_sourcelink: base and dais, four columns with the ring, floating star.
+            Shapes.or(Block.box(1, 0, 1, 15, 2.5, 15), Block.box(4, 2.5, 4, 12, 4, 12),
+                    Block.box(1.5, 2.5, 1.5, 4.5, 14, 4.5), Block.box(11.5, 2.5, 1.5, 14.5, 14, 4.5),
+                    Block.box(1.5, 2.5, 11.5, 4.5, 14, 14.5), Block.box(11.5, 2.5, 11.5, 14.5, 14, 14.5),
+                    Block.box(1.5, 13, 1.5, 14.5, 14, 14.5), Block.box(4.5, 5, 4.5, 11.5, 12, 11.5)),
             JarAmbient.SPARKLES, 15, 8, ArsArcheConfig.element("light", 50, 100));
     public static final ArsArche.JarBlocks LIGHT_JAR = ArsArche.registerJar(LIGHT);
     public static final ArsArche.JarBlocks CREATIVE_LIGHT_JAR = ArsArche.registerCreativeJar(LIGHT);
+    public static final ArsArche.SourcelinkBlocks LIGHT_SOURCELINK = ArsArche.registerSourcelink(LIGHT);
 
     /** Every glyph of the mod, for the creative tab. */
     public static final java.util.List<EffectSiphon> GLYPHS = java.util.List.of(WATER_SIPHON, FIRE_SIPHON, EARTH_SIPHON);

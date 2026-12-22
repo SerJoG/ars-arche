@@ -19,6 +19,7 @@ An [Ars Nouveau](https://github.com/baileyholl/Ars-Nouveau) addon for NeoForge 1
 
 **Light** (in progress):
 - **Light Jar**: stores Light Source; always gives a soft light, as bright as a lantern when full.
+- **Light Sourcelink**: a shrine with a floating star that makes Light Source from glowstone nearby and keeps it.
 
 Every element also has a **Creative Jar** (always full, gives and takes any amount). Everything is in the **Ars Arche** creative tab.
 
@@ -41,7 +42,7 @@ Client: `config/ars_arche-client.toml` → `ambientJarParticles` (default `true`
 
 ### Tags
 
-`ars_arche:<element>_sources` (block tags): blocks that feed that element's sourcelink and siphon glyph. `ars_arche:water_sources` contains `minecraft:water`, `ars_arche:fire_sources` contains `minecraft:lava`, `ars_arche:earth_sources` contains `minecraft:grass_block`. A fluid counts only as a full source block, never flowing.
+`ars_arche:<element>_sources` (block tags): blocks that feed that element's sourcelink and siphon glyph. `ars_arche:water_sources` contains `minecraft:water`, `ars_arche:fire_sources` contains `minecraft:lava`, `ars_arche:earth_sources` contains `minecraft:grass_block`, `ars_arche:light_sources` contains `minecraft:glowstone`. A fluid counts only as a full source block, never flowing.
 
 ```js
 // kubejs/server_scripts/water_sources.js

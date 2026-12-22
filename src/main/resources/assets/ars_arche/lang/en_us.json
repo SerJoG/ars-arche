@@ -24,5 +24,6 @@
   "ars_nouveau.augment_desc.glyph_earth_siphon_glyph_aoe": "Siphons a wider area of ground.",
   "ars_nouveau.augment_desc.glyph_earth_siphon_glyph_pierce": "Siphons deeper into the ground.",
   "block.ars_arche.light_jar": "Light Jar",
-  "block.ars_arche.creative_light_jar": "Creative Light Jar"
+  "block.ars_arche.creative_light_jar": "Creative Light Jar",
+  "block.ars_arche.light_sourcelink": "Light Sourcelink"
 }

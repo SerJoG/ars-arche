@@ -38,6 +38,21 @@ public class SourcelinkGameTest {
     }
 
     @GameTest(template = "platform", timeoutTicks = 300)
+    public static void lightGeneratesFromGlowstoneAndKeepsIt(GameTestHelper helper) {
+        generatesAndKeeps(helper, Elements.LIGHT, Elements.LIGHT_SOURCELINK, Elements.LIGHT_JAR, Blocks.GLOWSTONE);
+    }
+
+    @GameTest(template = "platform", timeoutTicks = 300)
+    public static void lightIgnoresOtherLightBlocks(GameTestHelper helper) {
+        ignores(helper, Elements.LIGHT_SOURCELINK, Elements.LIGHT_JAR, Blocks.SEA_LANTERN.defaultBlockState(), Blocks.SHROOMLIGHT.defaultBlockState());
+    }
+
+    @GameTest(template = "platform", timeoutTicks = 300)
+    public static void lightNoJarInRangeDoesNothing(GameTestHelper helper) {
+        noJar(helper, Elements.LIGHT_SOURCELINK, Blocks.GLOWSTONE);
+    }
+
+    @GameTest(template = "platform", timeoutTicks = 300)
     public static void waterIgnoresFlowingWaterAndLava(GameTestHelper helper) {
         ignores(helper, Elements.WATER_SOURCELINK, Elements.WATER_JAR, Blocks.LAVA.defaultBlockState(), flowing(Blocks.WATER));
     }
