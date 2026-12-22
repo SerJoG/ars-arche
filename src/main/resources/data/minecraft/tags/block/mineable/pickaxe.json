@@ -8,6 +8,8 @@
     "ars_arche:fire_sourcelink",
     "ars_arche:earth_jar",
     "ars_arche:creative_earth_jar",
-    "ars_arche:earth_sourcelink"
+    "ars_arche:earth_sourcelink",
+    "ars_arche:light_jar",
+    "ars_arche:creative_light_jar"
   ]
 }

@@ -40,7 +40,17 @@ public enum JarAmbient {
             }
         }
     },
-    /** Dirt and stone chunks orbiting the jar like an asteroid ring. */
+    /** White sparkles drifting slowly around the jar, with a faint glow in the element colour. */
+    SPARKLES {
+        @Override
+        void spawn(Element element, Level level, BlockPos pos, RandomSource random) {
+            double a = random.nextDouble() * Math.PI * 2, r = 0.35 + random.nextDouble() * 0.3;
+            double x = pos.getX() + 0.5 + Math.cos(a) * r, y = pos.getY() + 0.2 + random.nextDouble() * 0.7, z = pos.getZ() + 0.5 + Math.sin(a) * r;
+            level.addParticle(ParticleTypes.END_ROD, x, y, z, (random.nextDouble() - 0.5) * 0.01, 0.005 + random.nextDouble() * 0.01, (random.nextDouble() - 0.5) * 0.01);
+            level.addParticle(GlowParticleData.createData(element.color(), 0.1f, 0.5f, 30), x, y, z, 0, 0.01, 0);
+        }
+    },
+        /** Dirt and stone chunks orbiting the jar like an asteroid ring. */
     ORBIT {
         private static final BlockState[] CHUNKS = {Blocks.DIRT.defaultBlockState(), Blocks.COARSE_DIRT.defaultBlockState(),
                 Blocks.GRAVEL.defaultBlockState(), Blocks.COBBLESTONE.defaultBlockState()};

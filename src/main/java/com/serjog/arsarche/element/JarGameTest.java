@@ -18,7 +18,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder(ArsArche.MODID)
 @PrefixGameTestTemplate(false)
 public class JarGameTest {
-    private static final List<ArsArche.JarBlocks> JARS = List.of(Elements.WATER_JAR, Elements.FIRE_JAR, Elements.EARTH_JAR);
+    private static final List<ArsArche.JarBlocks> JARS = List.of(Elements.WATER_JAR, Elements.FIRE_JAR, Elements.EARTH_JAR, Elements.LIGHT_JAR);
 
     @GameTest(template = "empty")
     public static void fillsClampsAndShowsLevel(GameTestHelper helper) {
@@ -35,7 +35,7 @@ public class JarGameTest {
             helper.assertValueEqual(helper.getBlockState(pos).getLightEmission(), jarBlocks.block().get().element.light(), name + " light when full");
             helper.assertValueEqual(jar.addSource(-20000), -ElementJarBlockEntity.CAPACITY, name + " removed past empty");
             helper.assertBlockProperty(pos, ElementJarBlock.FILL, 0);
-            helper.assertValueEqual(helper.getBlockState(pos).getLightEmission(), 0, name + " light when empty");
+            helper.assertValueEqual(helper.getBlockState(pos).getLightEmission(), jarBlocks.block().get().element.jarBaseLight(), name + " light when empty");
             // Ars Nouveau moves Source only through this capability; elemental jars must not expose it.
             helper.assertTrue(helper.getLevel().getCapability(CapabilityRegistry.SOURCE_CAPABILITY, helper.absolutePos(pos), null) == null,
                     name + " must not accept Ars Source");
@@ -75,7 +75,7 @@ public class JarGameTest {
     @GameTest(template = "empty")
     public static void creativeJarsStayFull(GameTestHelper helper) {
         BlockPos pos = new BlockPos(1, 1, 1);
-        for (ArsArche.JarBlocks jarBlocks : List.of(Elements.CREATIVE_WATER_JAR, Elements.CREATIVE_FIRE_JAR, Elements.CREATIVE_EARTH_JAR)) {
+        for (ArsArche.JarBlocks jarBlocks : List.of(Elements.CREATIVE_WATER_JAR, Elements.CREATIVE_FIRE_JAR, Elements.CREATIVE_EARTH_JAR, Elements.CREATIVE_LIGHT_JAR)) {
             helper.setBlock(pos, jarBlocks.block().get());
             ElementJarBlockEntity jar = helper.getBlockEntity(pos);
             String name = jarBlocks.block().getId().getPath();

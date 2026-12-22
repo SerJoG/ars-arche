@@ -62,6 +62,23 @@ DESIGNS = {
                             ([5.5, 9, 5.5], [10.5, 10, 10.5]), ([4, 10, 4], [12, 13, 12])],
         'size': 128,
     },
+    # Orb on a stand: purple pedestal, gold stem and cradle ring, a large stepped glass orb, gold cap and spire.
+    'light': {
+        'parts': [
+            ([4, 0, 4], [12, 1.5, 12], 'purple'),         # pedestal
+            ([6.5, 1.5, 6.5], [9.5, 3, 9.5], 'gold'),     # stem
+            ([3, 3, 3], [13, 3.5, 13], 'gold'),           # cradle ring
+            ([3.5, 3.5, 3.5], [12.5, 4.5, 12.5], 'glass'),# orb, bottom to top
+            ([2.5, 4.5, 2.5], [13.5, 11.5, 13.5], 'glass'),
+            ([3.5, 11.5, 3.5], [12.5, 12.5, 12.5], 'glass'),
+            ([5, 12.5, 5], [11, 13, 11], 'glass'),
+            ([6.5, 13, 6.5], [9.5, 13.5, 9.5], 'gold'),   # cap
+            ([7.5, 13.5, 7.5], [8.5, 16, 8.5], 'gold'),   # spire
+        ],
+        'liquid': ([3, 3], [13, 13], 4.5, 11.5),
+        'creative_liquid': [([4, 3.5, 4], [12, 4.5, 12]), ([3, 4.5, 3], [13, 11.5, 13]), ([4, 11.5, 4], [12, 12.5, 12]), ([5.5, 12.5, 5.5], [10.5, 13, 10.5])],
+        'size': 128,
+    },
 }
 PARTS = DESIGNS[ELEMENT]['parts']
 SIZE = DESIGNS[ELEMENT].get('size', 64)  # texture sheet size; big designs need more room

@@ -17,6 +17,9 @@ An [Ars Nouveau](https://github.com/baileyholl/Ars-Nouveau) addon for NeoForge 1
 - **Earth Sourcelink**: standing stones that make Earth Source from grass blocks nearby and keep them.
 - **Earth Siphon** glyph: draws Earth Source from the ground one step per use: grass → dirt → coarse dirt.
 
+**Light** (in progress):
+- **Light Jar**: stores Light Source; always gives a soft light, as bright as a lantern when full.
+
 Every element also has a **Creative Jar** (always full, gives and takes any amount). Everything is in the **Ars Arche** creative tab.
 
 ## For modpacks
