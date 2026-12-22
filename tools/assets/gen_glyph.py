@@ -58,6 +58,19 @@ SYMBOLS = {
         "....kk....",
         "..........",
     ], {'k': (166, 116, 22), 'l': (255, 236, 140), 'w': (255, 253, 230)}),
+    'darkness': ([  # eclipse: dark disc with a cyan sculk rim lit on one side; k=outline, d=dark, m=mid, c=cyan glint
+        "...kkkk...",
+        "..kccddk..",
+        ".kcdddddk.",
+        "kcddmmdddk",
+        "kcdmddmddk",
+        "kcdmddmddk",
+        "kcddmmdddk",
+        ".kcdddddk.",
+        "..kccddk..",
+        "...kkkk...",
+        "..........",
+    ], {'k': (5, 22, 30), 'd': (13, 62, 72), 'm': (20, 92, 104), 'c': (80, 230, 235)}),
 }
 element, out = sys.argv[1], sys.argv[2]
 img = [list(r) for r in read(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'glyph_frame_component.png'))]

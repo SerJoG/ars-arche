@@ -98,6 +98,38 @@ public class SiphonGameTest {
     }
 
     @GameTest(template = "platform")
+    public static void darknessFadesSculkToDeepslateOnLastUse(GameTestHelper helper) {
+        helper.assertTrue(GlyphRegistry.getSpellpartMap().containsKey(Elements.DARKNESS_SIPHON.getRegistryName()), "glyph registered");
+        helper.setBlock(JAR, Elements.DARKNESS_JAR.block().get());
+        helper.setBlock(SOURCE, Blocks.SCULK);
+        BlockPos at = helper.absolutePos(SOURCE);
+        int perUse = Elements.DARKNESS.config().siphonPerUse().getAsInt();
+
+        for (int use = 1; use <= 3; use++) {
+            helper.assertBlockPresent(Blocks.SCULK, SOURCE);
+            helper.assertValueEqual(Elements.DARKNESS_SIPHON.siphon(helper.getLevel(), at), perUse, "given on use " + use);
+        }
+        helper.assertBlockPresent(Blocks.DEEPSLATE, SOURCE);
+        helper.assertValueEqual(Elements.DARKNESS_SIPHON.siphon(helper.getLevel(), at), 0, "deepslate gives nothing");
+        helper.assertValueEqual(helper.<ElementJarBlockEntity>getBlockEntity(JAR).getSource(), 3 * perUse, "jar");
+        helper.assertTrue(Elements.DARKNESS_SIPHON.getSchools().contains(Elements.DARKNESS_SCHOOL), "darkness school");
+        helper.succeed();
+    }
+
+    @GameTest(template = "platform")
+    public static void darknessNoJarKeepsTheSculk(GameTestHelper helper) {
+        helper.setBlock(SOURCE, Blocks.SCULK);
+        helper.assertValueEqual(Elements.DARKNESS_SIPHON.siphon(helper.getLevel(), helper.absolutePos(SOURCE)), 0, "given");
+        helper.assertBlockPresent(Blocks.SCULK, SOURCE);
+        helper.succeed();
+    }
+
+    @GameTest(template = "platform")
+    public static void darknessIgnoresDeepslateAndSculkCatalysts(GameTestHelper helper) {
+        ignores(helper, Elements.DARKNESS_SIPHON, Elements.DARKNESS_JAR, Blocks.DEEPSLATE.defaultBlockState(), Blocks.SCULK_CATALYST.defaultBlockState());
+    }
+
+    @GameTest(template = "platform")
     public static void waterIgnoresFlowingWaterAndLava(GameTestHelper helper) {
         ignores(helper, Elements.WATER_SIPHON, Elements.WATER_JAR, flowing(Blocks.WATER), Blocks.LAVA.defaultBlockState());
     }

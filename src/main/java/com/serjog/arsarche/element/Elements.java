@@ -1,11 +1,14 @@
 package com.serjog.arsarche.element;
 
+import com.hollingsworth.arsnouveau.api.documentation.DocAssets;
+import com.hollingsworth.arsnouveau.api.spell.SpellSchool;
 import com.hollingsworth.arsnouveau.api.spell.SpellSchools;
 import com.serjog.arsarche.ArsArche;
 import com.serjog.arsarche.ArsArcheConfig;
 
 import com.hollingsworth.arsnouveau.client.particle.ParticleColor;
 
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.shapes.Shapes;
 
@@ -66,7 +69,10 @@ public final class Elements {
     public static final ArsArche.SourcelinkBlocks LIGHT_SOURCELINK = ArsArche.registerSourcelink(LIGHT);
     public static final EffectSiphon LIGHT_SIPHON = new EffectSiphon(LIGHT);
 
-    public static final Element DARKNESS = new Element("darkness", "Darkness", "sculk", SpellSchools.NECROMANCY, new ParticleColor(30, 180, 190),
+    /** Ars's own Necromancy school has no icons, so Darkness gets its own school (icons from tools/assets/gen_school.py). */
+    public static final SpellSchool DARKNESS_SCHOOL = new SpellSchool("darkness",
+            new DocAssets.BlitInfo(ResourceLocation.fromNamespaceAndPath(ArsArche.MODID, "textures/gui/school/darkness.png"), 10, 10));
+    public static final Element DARKNESS = new Element("darkness", "Darkness", "sculk", DARKNESS_SCHOOL, new ParticleColor(30, 180, 190),
             // Caged vial of models/block/darkness_jar: base, vial with bars, lid, crescent finial.
             Shapes.or(Block.box(3, 0, 3, 13, 2.5, 13), Block.box(4, 2.5, 4, 12, 14, 12), Block.box(5.5, 14, 7.5, 10.5, 16, 8.5)),
             // Eclipse of models/block/darkness_sourcelink: base, pillar and cradle, and the space the spinning ring and core sweep.
@@ -75,9 +81,10 @@ public final class Elements {
     public static final ArsArche.JarBlocks DARKNESS_JAR = ArsArche.registerJar(DARKNESS);
     public static final ArsArche.JarBlocks CREATIVE_DARKNESS_JAR = ArsArche.registerCreativeJar(DARKNESS);
     public static final ArsArche.SourcelinkBlocks DARKNESS_SOURCELINK = ArsArche.registerSourcelink(DARKNESS);
+    public static final EffectSiphon DARKNESS_SIPHON = new EffectSiphon(DARKNESS);
 
     /** Every glyph of the mod, for the creative tab. */
-    public static final java.util.List<EffectSiphon> GLYPHS = java.util.List.of(WATER_SIPHON, FIRE_SIPHON, EARTH_SIPHON, LIGHT_SIPHON);
+    public static final java.util.List<EffectSiphon> GLYPHS = java.util.List.of(WATER_SIPHON, FIRE_SIPHON, EARTH_SIPHON, LIGHT_SIPHON, DARKNESS_SIPHON);
 
     private Elements() {}
 }

@@ -22,9 +22,10 @@ An [Ars Nouveau](https://github.com/baileyholl/Ars-Nouveau) addon for NeoForge 1
 - **Light Sourcelink**: a shrine with a floating star that makes Light Source from glowstone nearby and keeps it.
 - **Light Siphon** glyph: draws the Light out of glowstone; a glowstone block lasts 3 uses, then crumbles into 2 glowstone dust.
 
-**Darkness** (in progress):
+**Darkness**:
 - **Darkness Jar**: stores Darkness Source; a caged vial with sculk souls drifting around it.
 - **Darkness Sourcelink**: an eclipse, a spinning gold ring around a dark core turning the other way, that makes Darkness Source from sculk nearby and keeps it.
+- **Darkness Siphon** glyph: draws the Darkness out of sculk; a sculk block lasts 3 uses, then fades back to deepslate. Its spell school is Darkness.
 
 Every element also has a **Creative Jar** (always full, gives and takes any amount). Everything is in the **Ars Arche** creative tab.
 
@@ -58,7 +59,7 @@ ServerEvents.tags('block', event => {
 
 ### Siphon results
 
-`data/ars_arche/data_maps/block/siphon_result.json` (NeoForge data map): what each siphon glyph does to a block, i.e. which element's Source it gives, what the block becomes and after how many uses. Defaults: water and lava become air after 3 uses; grass becomes dirt, and dirt becomes coarse dirt, on each use; glowstone becomes air after 3 uses and drops 2 glowstone dust (optional `drop` item).
+`data/ars_arche/data_maps/block/siphon_result.json` (NeoForge data map): what each siphon glyph does to a block, i.e. which element's Source it gives, what the block becomes and after how many uses. Defaults: water and lava become air after 3 uses; grass becomes dirt, and dirt becomes coarse dirt, on each use; glowstone becomes air after 3 uses and drops 2 glowstone dust (optional `drop` item); sculk becomes deepslate after 3 uses.
 
 ```json
 { "values": { "minecraft:water": { "element": "water", "result": "minecraft:air", "uses": 3 } } }
@@ -85,7 +86,7 @@ ServerEvents.recipes(event => {
 
 Usable from other mods or KubeJS (`Java.loadClass`), with an element from `com.serjog.arsarche.element.Elements` (e.g. `Elements.WATER`):
 - `ElementJarBlockEntity.fillNearbyJars(ServerLevel, BlockPos, Element, int range, int amount)`
-- `Elements.WATER_SIPHON.siphon(ServerLevel, BlockPos)` (also `FIRE_SIPHON`, `EARTH_SIPHON`, `LIGHT_SIPHON`)
+- `Elements.WATER_SIPHON.siphon(ServerLevel, BlockPos)` (also `FIRE_SIPHON`, `EARTH_SIPHON`, `LIGHT_SIPHON`, `DARKNESS_SIPHON`)
 - `Element.isSource(BlockState)`
 
 ## Development

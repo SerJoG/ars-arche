@@ -4,6 +4,7 @@
     "minecraft:lava": { "element": "fire", "result": "minecraft:air", "uses": 3 },
     "minecraft:grass_block": { "element": "earth", "result": "minecraft:dirt" },
     "minecraft:dirt": { "element": "earth", "result": "minecraft:coarse_dirt" },
-    "minecraft:glowstone": { "element": "light", "result": "minecraft:air", "uses": 3, "drop": { "id": "minecraft:glowstone_dust", "count": 2 } }
+    "minecraft:glowstone": { "element": "light", "result": "minecraft:air", "uses": 3, "drop": { "id": "minecraft:glowstone_dust", "count": 2 } },
+    "minecraft:sculk": { "element": "darkness", "result": "minecraft:deepslate", "uses": 3 }
   }
 }

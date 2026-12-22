@@ -32,5 +32,10 @@
   "ars_nouveau.augment_desc.glyph_light_siphon_glyph_pierce": "Siphons deeper into the glowstone.",
   "block.ars_arche.darkness_jar": "Darkness Jar",
   "block.ars_arche.creative_darkness_jar": "Creative Darkness Jar",
-  "block.ars_arche.darkness_sourcelink": "Darkness Sourcelink"
+  "block.ars_arche.darkness_sourcelink": "Darkness Sourcelink",
+  "ars_nouveau.school.darkness": "Darkness",
+  "ars_arche.glyph_name.glyph_darkness_siphon": "Darkness Siphon",
+  "ars_arche.glyph_desc.glyph_darkness_siphon": "Draws the Darkness out of sculk into nearby Darkness Jars. Each sculk block lasts 3 uses, then fades back to deepslate. Nothing is used without a jar in range.",
+  "ars_nouveau.augment_desc.glyph_darkness_siphon_glyph_aoe": "Siphons a wider area of sculk.",
+  "ars_nouveau.augment_desc.glyph_darkness_siphon_glyph_pierce": "Siphons deeper into the sculk."
 }

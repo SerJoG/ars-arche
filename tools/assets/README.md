@@ -14,6 +14,7 @@ tools/assets/generate.sh   # regenerate everything; `git status` should then sho
 | `gen_sourcelink.py` | A sourcelink texture on an Ars sourcelink model's UV layout (`<pillar painter>` = element) |
 | `gen_liquid.py` | An element's animated liquid inside its jar |
 | `gen_glyph.py` | An element's siphon glyph icon on `glyph_frame_component.png` |
+| `gen_school.py` | A new spell school's documentation and tooltip icons (for elements Ars has no iconed school for) |
 | `gen_structure_*.py` | GameTest templates `empty` (3x3x3) and `platform` (7x3x7, stone floor) |
 | `zoom.py` | Enlarged preview of a texture, for review |
 
