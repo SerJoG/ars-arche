@@ -83,6 +83,14 @@ public final class Elements {
     public static final ArsArche.SourcelinkBlocks DARKNESS_SOURCELINK = ArsArche.registerSourcelink(DARKNESS);
     public static final EffectSiphon DARKNESS_SIPHON = new EffectSiphon(DARKNESS);
 
+    public static final Element LIGHTNING = new Element("lightning", "Lightning", "lightning rod", SpellSchools.ELEMENTAL_AIR, new ParticleColor(190, 170, 255),
+            // Tesla coil of models/block/lightning_jar: base, coiled column, lid, rod, sphere.
+            Shapes.or(Block.box(3, 0, 3, 13, 2.5, 13), Block.box(4, 2.5, 4, 12, 13, 12), Block.box(7.5, 13, 7.5, 8.5, 14, 8.5), Block.box(6, 14, 6, 10, 16, 10)),
+            Shapes.block(), // shortcut: placeholder until the Lightning Sourcelink (#36) has its model.
+            JarAmbient.SPARKS, 10, 0, ArsArcheConfig.element("lightning", 50, 100));
+    public static final ArsArche.JarBlocks LIGHTNING_JAR = ArsArche.registerJar(LIGHTNING);
+    public static final ArsArche.JarBlocks CREATIVE_LIGHTNING_JAR = ArsArche.registerCreativeJar(LIGHTNING);
+
     /** Every glyph of the mod, for the creative tab. */
     public static final java.util.List<EffectSiphon> GLYPHS = java.util.List.of(WATER_SIPHON, FIRE_SIPHON, EARTH_SIPHON, LIGHT_SIPHON, DARKNESS_SIPHON);
 

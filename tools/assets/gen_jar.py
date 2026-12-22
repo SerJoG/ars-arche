@@ -99,6 +99,24 @@ DESIGNS = {
         'creative_liquid': [([5, 2.5, 5], [11, 13, 11])],
         'size': 128,
     },
+    # Tesla coil: purple base with gold trim, a glass column wound with two gold coils, purple lid, gold rod and
+    # a gold discharge sphere on top.
+    'lightning': {
+        'parts': [
+            ([3, 0, 3], [13, 2, 13], 'purple'),           # base
+            ([3.5, 2, 3.5], [12.5, 2.5, 12.5], 'gold'),   # trim
+            ([4.5, 2.5, 4.5], [11.5, 12, 11.5], 'glass'), # column
+            ([4, 5, 4], [12, 6, 12], 'gold'),             # coils
+            ([4, 8.5, 4], [12, 9.5, 12], 'gold'),
+            ([4, 12, 4], [12, 13, 12], 'purple'),         # lid
+            ([7.5, 13, 7.5], [8.5, 14, 8.5], 'gold'),     # rod
+            ([6.5, 14, 6.5], [9.5, 16, 9.5], 'gold'),     # sphere, rounded by a wider middle
+            ([6, 14.5, 6], [10, 15.5, 10], 'gold'),
+        ],
+        'liquid': ([5, 5], [11, 11], 2.5, 12),
+        'creative_liquid': [([5, 2.5, 5], [11, 12, 11])],
+        'size': 128,
+    },
 }
 PARTS = DESIGNS[ELEMENT]['parts']
 SIZE = DESIGNS[ELEMENT].get('size', 64)  # texture sheet size; big designs need more room

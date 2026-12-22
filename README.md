@@ -27,6 +27,9 @@ An [Ars Nouveau](https://github.com/baileyholl/Ars-Nouveau) addon for NeoForge 1
 - **Darkness Sourcelink**: an eclipse, a spinning gold ring around a dark core turning the other way, that makes Darkness Source from sculk nearby and keeps it.
 - **Darkness Siphon** glyph: draws the Darkness out of sculk; a sculk block lasts 3 uses, then fades back to deepslate. Its spell school is Darkness.
 
+**Lightning** (in progress):
+- **Lightning Jar**: stores Lightning Source; a tesla coil throwing small lightning bolts that glows brighter as it fills.
+
 Every element also has a **Creative Jar** (always full, gives and takes any amount). Everything is in the **Ars Arche** creative tab.
 
 ## For modpacks
