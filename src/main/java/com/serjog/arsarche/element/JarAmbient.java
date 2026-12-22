@@ -50,7 +50,17 @@ public enum JarAmbient {
             level.addParticle(GlowParticleData.createData(element.color(), 0.1f, 0.5f, 30), x, y, z, 0, 0.01, 0);
         }
     },
-        /** Dirt and stone chunks orbiting the jar like an asteroid ring. */
+    /** Sculk souls and charge pops drifting up around the jar. */
+    SOULS {
+        @Override
+        void spawn(Element element, Level level, BlockPos pos, RandomSource random) {
+            double a = random.nextDouble() * Math.PI * 2, r = 0.35 + random.nextDouble() * 0.25;
+            level.addParticle(random.nextInt(4) == 0 ? ParticleTypes.SCULK_SOUL : ParticleTypes.SCULK_CHARGE_POP,
+                    pos.getX() + 0.5 + Math.cos(a) * r, pos.getY() + 0.1 + random.nextDouble() * 0.7, pos.getZ() + 0.5 + Math.sin(a) * r,
+                    0, 0.01 + random.nextDouble() * 0.02, 0);
+        }
+    },
+    /** Dirt and stone chunks orbiting the jar like an asteroid ring. */
     ORBIT {
         private static final BlockState[] CHUNKS = {Blocks.DIRT.defaultBlockState(), Blocks.COARSE_DIRT.defaultBlockState(),
                 Blocks.GRAVEL.defaultBlockState(), Blocks.COBBLESTONE.defaultBlockState()};

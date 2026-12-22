@@ -2,7 +2,7 @@
 # Needs <out.png>.mcmeta with {"animation": {"frametime": 3}} next to it.
 import math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from paint import EARTH, FIRE, GLOW, write_png
+from paint import DARK, EARTH, FIRE, GLOW, write_png
 
 def ramp(colors, k):  # k in 0..1 across the colour ramp
     i = min(len(colors) - 2, int(k * (len(colors) - 1))); f = k * (len(colors) - 1) - i
@@ -13,6 +13,7 @@ COLOUR = {
     'fire': lambda k: ramp(FIRE[1:], k),   # lava: deep red to cream, slower churn below
     'earth': lambda k: ramp(EARTH[:5], k),  # living green, without the near-white top
     'light': lambda k: ramp(GLOW, k),      # warm glowing gold to cream
+    'darkness': lambda k: ramp(DARK, k ** 3),  # mostly blue-black, rare cyan glints like sculk
 }
 element, out = sys.argv[1], sys.argv[2]
 W, F = 16, 20

@@ -79,6 +79,26 @@ DESIGNS = {
         'creative_liquid': [([4, 3.5, 4], [12, 4.5, 12]), ([3, 4.5, 3], [13, 11.5, 13]), ([4, 11.5, 4], [12, 12.5, 12]), ([5.5, 12.5, 5.5], [10.5, 13, 10.5])],
         'size': 128,
     },
+    # Caged vial: purple base with gold trim, a tall glass prism held by four gold bars, purple lid, gold crescent finial.
+    'darkness': {
+        'parts': [
+            ([3, 0, 3], [13, 2, 13], 'purple'),           # base
+            ([3.5, 2, 3.5], [12.5, 2.5, 12.5], 'gold'),   # trim
+            ([4.5, 2.5, 4.5], [11.5, 13, 11.5], 'glass'), # vial
+            ([4, 2.5, 4], [5, 13, 5], 'gold'),            # cage bars
+            ([11, 2.5, 4], [12, 13, 5], 'gold'),
+            ([4, 2.5, 11], [5, 13, 12], 'gold'),
+            ([11, 2.5, 11], [12, 13, 12], 'gold'),
+            ([4, 13, 4], [12, 14, 12], 'purple'),         # lid
+            ([7.5, 14, 7.5], [8.5, 14.5, 8.5], 'gold'),   # crescent: stem, bowl, horns
+            ([5.5, 14.5, 7.5], [10.5, 15.5, 8.5], 'gold'),
+            ([5.5, 15.5, 7.5], [6.5, 16, 8.5], 'gold'),
+            ([9.5, 15.5, 7.5], [10.5, 16, 8.5], 'gold'),
+        ],
+        'liquid': ([5, 5], [11, 11], 2.5, 13),
+        'creative_liquid': [([5, 2.5, 5], [11, 13, 11])],
+        'size': 128,
+    },
 }
 PARTS = DESIGNS[ELEMENT]['parts']
 SIZE = DESIGNS[ELEMENT].get('size', 64)  # texture sheet size; big designs need more room

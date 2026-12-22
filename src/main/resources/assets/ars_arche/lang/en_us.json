@@ -29,5 +29,7 @@
   "ars_arche.glyph_name.glyph_light_siphon": "Light Siphon",
   "ars_arche.glyph_desc.glyph_light_siphon": "Draws the Light out of glowstone into nearby Light Jars. Each glowstone block lasts 3 uses, then crumbles into 2 glowstone dust. Nothing is used without a jar in range.",
   "ars_nouveau.augment_desc.glyph_light_siphon_glyph_aoe": "Siphons a wider area of glowstone.",
-  "ars_nouveau.augment_desc.glyph_light_siphon_glyph_pierce": "Siphons deeper into the glowstone."
+  "ars_nouveau.augment_desc.glyph_light_siphon_glyph_pierce": "Siphons deeper into the glowstone.",
+  "block.ars_arche.darkness_jar": "Darkness Jar",
+  "block.ars_arche.creative_darkness_jar": "Creative Darkness Jar"
 }

@@ -22,6 +22,9 @@ An [Ars Nouveau](https://github.com/baileyholl/Ars-Nouveau) addon for NeoForge 1
 - **Light Sourcelink**: a shrine with a floating star that makes Light Source from glowstone nearby and keeps it.
 - **Light Siphon** glyph: draws the Light out of glowstone; a glowstone block lasts 3 uses, then crumbles into 2 glowstone dust.
 
+**Darkness** (in progress):
+- **Darkness Jar**: stores Darkness Source; a caged vial with sculk souls drifting around it.
+
 Every element also has a **Creative Jar** (always full, gives and takes any amount). Everything is in the **Ars Arche** creative tab.
 
 ## For modpacks
