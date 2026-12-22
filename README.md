@@ -17,9 +17,10 @@ An [Ars Nouveau](https://github.com/baileyholl/Ars-Nouveau) addon for NeoForge 1
 - **Earth Sourcelink**: standing stones that make Earth Source from grass blocks nearby and keep them.
 - **Earth Siphon** glyph: draws Earth Source from the ground one step per use: grass → dirt → coarse dirt.
 
-**Light** (in progress):
+**Light**:
 - **Light Jar**: stores Light Source; always gives a soft light, as bright as a lantern when full.
 - **Light Sourcelink**: a shrine with a floating star that makes Light Source from glowstone nearby and keeps it.
+- **Light Siphon** glyph: draws the Light out of glowstone; a glowstone block lasts 3 uses, then crumbles into 2 glowstone dust.
 
 Every element also has a **Creative Jar** (always full, gives and takes any amount). Everything is in the **Ars Arche** creative tab.
 
@@ -53,7 +54,7 @@ ServerEvents.tags('block', event => {
 
 ### Siphon results
 
-`data/ars_arche/data_maps/block/siphon_result.json` (NeoForge data map): what each siphon glyph does to a block, i.e. which element's Source it gives, what the block becomes and after how many uses. Defaults: water and lava become air after 3 uses; grass becomes dirt, and dirt becomes coarse dirt, on each use.
+`data/ars_arche/data_maps/block/siphon_result.json` (NeoForge data map): what each siphon glyph does to a block, i.e. which element's Source it gives, what the block becomes and after how many uses. Defaults: water and lava become air after 3 uses; grass becomes dirt, and dirt becomes coarse dirt, on each use; glowstone becomes air after 3 uses and drops 2 glowstone dust (optional `drop` item).
 
 ```json
 { "values": { "minecraft:water": { "element": "water", "result": "minecraft:air", "uses": 3 } } }
@@ -80,7 +81,7 @@ ServerEvents.recipes(event => {
 
 Usable from other mods or KubeJS (`Java.loadClass`), with an element from `com.serjog.arsarche.element.Elements` (e.g. `Elements.WATER`):
 - `ElementJarBlockEntity.fillNearbyJars(ServerLevel, BlockPos, Element, int range, int amount)`
-- `Elements.WATER_SIPHON.siphon(ServerLevel, BlockPos)` (also `FIRE_SIPHON`, `EARTH_SIPHON`)
+- `Elements.WATER_SIPHON.siphon(ServerLevel, BlockPos)` (also `FIRE_SIPHON`, `EARTH_SIPHON`, `LIGHT_SIPHON`)
 - `Element.isSource(BlockState)`
 
 ## Development

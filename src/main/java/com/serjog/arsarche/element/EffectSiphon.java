@@ -23,6 +23,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.phys.BlockHitResult;
@@ -68,7 +69,7 @@ public class EffectSiphon extends AbstractEffect {
 
     /**
      * Turns one block at pos into Source for jars near it; on its last use (siphon_result data map) the block becomes
-     * the result block. Yields less than a sourcelink over time, which keeps the block and needs no mana. A use only
+     * the result block and pops its drop. Yields less than a sourcelink over time, which keeps the block and needs no mana. A use only
      * counts if a jar took some. Returns how much was given.
      */
     public int siphon(ServerLevel level, BlockPos pos) {
@@ -84,6 +85,7 @@ public class EffectSiphon extends AbstractEffect {
         if (used >= result.uses()) {
             uses.remove(pos.asLong());
             level.setBlockAndUpdate(pos, result.result().defaultBlockState());
+            if (!result.drop().isEmpty()) Block.popResource(level, pos, result.drop().copy());
         }
         chunk.setUnsaved(true);
         element().burst(level, pos);

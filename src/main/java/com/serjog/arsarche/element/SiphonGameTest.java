@@ -6,6 +6,7 @@ import com.serjog.arsarche.ArsArche;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LiquidBlock;
@@ -63,6 +64,37 @@ public class SiphonGameTest {
         helper.assertValueEqual(Elements.EARTH_SIPHON.siphon(helper.getLevel(), helper.absolutePos(SOURCE)), 0, "given");
         helper.assertBlockPresent(Blocks.GRASS_BLOCK, SOURCE);
         helper.succeed();
+    }
+
+    @GameTest(template = "platform")
+    public static void lightCrumblesGlowstoneToDustOnLastUse(GameTestHelper helper) {
+        helper.assertTrue(GlyphRegistry.getSpellpartMap().containsKey(Elements.LIGHT_SIPHON.getRegistryName()), "glyph registered");
+        helper.setBlock(JAR, Elements.LIGHT_JAR.block().get());
+        helper.setBlock(SOURCE, Blocks.GLOWSTONE);
+        BlockPos at = helper.absolutePos(SOURCE);
+        int perUse = Elements.LIGHT.config().siphonPerUse().getAsInt();
+
+        for (int use = 1; use <= 3; use++) {
+            helper.assertBlockPresent(Blocks.GLOWSTONE, SOURCE);
+            helper.assertValueEqual(Elements.LIGHT_SIPHON.siphon(helper.getLevel(), at), perUse, "given on use " + use);
+        }
+        helper.assertBlockPresent(Blocks.AIR, SOURCE);
+        helper.assertItemEntityCountIs(Items.GLOWSTONE_DUST, SOURCE, 2, 2);
+        helper.assertValueEqual(helper.<ElementJarBlockEntity>getBlockEntity(JAR).getSource(), 3 * perUse, "jar");
+        helper.succeed();
+    }
+
+    @GameTest(template = "platform")
+    public static void lightNoJarKeepsTheGlowstone(GameTestHelper helper) {
+        helper.setBlock(SOURCE, Blocks.GLOWSTONE);
+        helper.assertValueEqual(Elements.LIGHT_SIPHON.siphon(helper.getLevel(), helper.absolutePos(SOURCE)), 0, "given");
+        helper.assertBlockPresent(Blocks.GLOWSTONE, SOURCE);
+        helper.succeed();
+    }
+
+    @GameTest(template = "platform")
+    public static void lightIgnoresNetherrackAndSeaLanterns(GameTestHelper helper) {
+        ignores(helper, Elements.LIGHT_SIPHON, Elements.LIGHT_JAR, Blocks.NETHERRACK.defaultBlockState(), Blocks.SEA_LANTERN.defaultBlockState());
     }
 
     @GameTest(template = "platform")

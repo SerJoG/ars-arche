@@ -45,6 +45,19 @@ SYMBOLS = {
         ".kddddddk.",
         "..kkkkkk..",
     ], {'k': (8, 90, 58), 'g': (23, 171, 50), 'l': (122, 229, 76), 's': (120, 112, 104), 'd': (84, 78, 72)}),
+    'light': ([  # radiant star; k=outline (Ars dark gold), l=pale glow, w=white core (Ars gold and glowstone tones)
+        "....kk....",
+        "....kk....",
+        ".k.kllk.k.",
+        "..klwwlk..",
+        "kklwwwwlkk",
+        "kklwwwwlkk",
+        "..klwwlk..",
+        ".k.kllk.k.",
+        "....kk....",
+        "....kk....",
+        "..........",
+    ], {'k': (166, 116, 22), 'l': (255, 236, 140), 'w': (255, 253, 230)}),
 }
 element, out = sys.argv[1], sys.argv[2]
 img = [list(r) for r in read(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'glyph_frame_component.png'))]
