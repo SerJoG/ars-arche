@@ -53,6 +53,21 @@ public class SourcelinkGameTest {
     }
 
     @GameTest(template = "platform", timeoutTicks = 300)
+    public static void darknessGeneratesFromSculkAndKeepsIt(GameTestHelper helper) {
+        generatesAndKeeps(helper, Elements.DARKNESS, Elements.DARKNESS_SOURCELINK, Elements.DARKNESS_JAR, Blocks.SCULK);
+    }
+
+    @GameTest(template = "platform", timeoutTicks = 300)
+    public static void darknessIgnoresDeepslateAndSculkCatalysts(GameTestHelper helper) {
+        ignores(helper, Elements.DARKNESS_SOURCELINK, Elements.DARKNESS_JAR, Blocks.DEEPSLATE.defaultBlockState(), Blocks.SCULK_CATALYST.defaultBlockState());
+    }
+
+    @GameTest(template = "platform", timeoutTicks = 300)
+    public static void darknessNoJarInRangeDoesNothing(GameTestHelper helper) {
+        noJar(helper, Elements.DARKNESS_SOURCELINK, Blocks.SCULK);
+    }
+
+    @GameTest(template = "platform", timeoutTicks = 300)
     public static void waterIgnoresFlowingWaterAndLava(GameTestHelper helper) {
         ignores(helper, Elements.WATER_SOURCELINK, Elements.WATER_JAR, Blocks.LAVA.defaultBlockState(), flowing(Blocks.WATER));
     }

@@ -20,6 +20,7 @@ py gen_sourcelink.py "$ARS_JAR" assets/ars_nouveau/models/block/volcanic_sourcel
 py gen_model.py fire_sourcelink $ASSETS
 py gen_model.py earth_sourcelink $ASSETS
 py gen_model.py light_sourcelink $ASSETS
+py gen_model.py darkness_sourcelink $ASSETS
 py gen_glyph.py water $ASSETS/textures/item/water_siphon.png
 py gen_glyph.py fire $ASSETS/textures/item/fire_siphon.png
 py gen_glyph.py earth $ASSETS/textures/item/earth_siphon.png

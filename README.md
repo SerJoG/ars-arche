@@ -24,6 +24,7 @@ An [Ars Nouveau](https://github.com/baileyholl/Ars-Nouveau) addon for NeoForge 1
 
 **Darkness** (in progress):
 - **Darkness Jar**: stores Darkness Source; a caged vial with sculk souls drifting around it.
+- **Darkness Sourcelink**: an eclipse, a spinning gold ring around a dark core turning the other way, that makes Darkness Source from sculk nearby and keeps it.
 
 Every element also has a **Creative Jar** (always full, gives and takes any amount). Everything is in the **Ars Arche** creative tab.
 
@@ -46,7 +47,7 @@ Client: `config/ars_arche-client.toml` → `ambientJarParticles` (default `true`
 
 ### Tags
 
-`ars_arche:<element>_sources` (block tags): blocks that feed that element's sourcelink and siphon glyph. `ars_arche:water_sources` contains `minecraft:water`, `ars_arche:fire_sources` contains `minecraft:lava`, `ars_arche:earth_sources` contains `minecraft:grass_block`, `ars_arche:light_sources` contains `minecraft:glowstone`. A fluid counts only as a full source block, never flowing.
+`ars_arche:<element>_sources` (block tags): blocks that feed that element's sourcelink and siphon glyph. `ars_arche:water_sources` contains `minecraft:water`, `ars_arche:fire_sources` contains `minecraft:lava`, `ars_arche:earth_sources` contains `minecraft:grass_block`, `ars_arche:light_sources` contains `minecraft:glowstone`, `ars_arche:darkness_sources` contains `minecraft:sculk`. A fluid counts only as a full source block, never flowing.
 
 ```js
 // kubejs/server_scripts/water_sources.js

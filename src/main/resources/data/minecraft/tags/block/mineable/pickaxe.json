@@ -13,6 +13,7 @@
     "ars_arche:creative_light_jar",
     "ars_arche:light_sourcelink",
     "ars_arche:darkness_jar",
-    "ars_arche:creative_darkness_jar"
+    "ars_arche:creative_darkness_jar",
+    "ars_arche:darkness_sourcelink"
   ]
 }

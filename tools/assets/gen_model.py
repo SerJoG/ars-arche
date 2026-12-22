@@ -1,6 +1,8 @@
 # Generates an element block with its own model (e.g. the Fire Sourcelink brazier): one 128x128 texture sheet where
 # every face has its own area, painted with the shared Ars-style painters (paint.py), plus the block model,
-# blockstate and item model. Parts with an external texture (e.g. an animated liquid) aren't painted.
+# blockstate and item model. Parts with an external texture (e.g. an animated liquid) aren't painted. A part with a 4th
+# value (a group, e.g. 'ring') goes to its own model <design>_<group> instead of the block model, for a renderer to
+# animate; the item model still shows every part.
 # Usage: gen_model.py <design> <assets/ars_arche>
 import json, os, sys
 DESIGN, A = sys.argv[1], sys.argv[2]
@@ -97,6 +99,27 @@ DESIGNS = {
             ([7, 7.5, 10], [9, 9.5, 11.5], '#core'),
         ],
     },
+    # Eclipse: a purple base with gold trim, a short pillar and gold cradle, a standing gold ring, and a dark core
+    # of Darkness Source hanging inside it. Ring and core spin (own models, drawn by SpinningPartsRenderer).
+    'darkness_sourcelink': {
+        'textures': {'core': 'ars_arche:block/darkness_source_still'},
+        'parts': [
+            ([2, 0, 2], [14, 2, 14], 'purple'),               # base
+            ([2.5, 2, 2.5], [13.5, 2.5, 13.5], 'gold'),       # trim
+            ([6, 2.5, 6], [10, 6, 10], 'purple'),             # pillar
+            ([5, 6, 5], [11, 7, 11], 'gold'),                 # cradle
+            ([4, 7, 7], [12, 8, 9], 'gold', 'ring'),                  # ring: bottom, top, sides, corners
+            ([4, 15, 7], [12, 16, 9], 'gold', 'ring'),
+            ([2.5, 9, 7], [3.5, 14, 9], 'gold', 'ring'),
+            ([12.5, 9, 7], [13.5, 14, 9], 'gold', 'ring'),
+            ([3, 8, 7], [4, 9, 9], 'gold', 'ring'),
+            ([12, 8, 7], [13, 9, 9], 'gold', 'ring'),
+            ([3, 14, 7], [4, 15, 9], 'gold', 'ring'),
+            ([12, 14, 7], [13, 15, 9], 'gold', 'ring'),
+            ([5.5, 9, 5.5], [10.5, 13, 10.5], '#core', 'core'),       # core, rounded by a taller inner block
+            ([6.5, 8.5, 6.5], [9.5, 13.5, 9.5], '#core', 'core'),
+        ],
+    },
 }
 
 def face_dims(frm, to, face):
@@ -106,8 +129,8 @@ def face_dims(frm, to, face):
 design = DESIGNS[DESIGN]
 sheet = [[(0, 0, 0, 0)] * SIZE for _ in range(SIZE)]
 cx = cy = row_h = 0
-elements = []
-for frm, to, mat in design['parts']:
+elements, groups = [], {}
+for frm, to, mat, *group in design['parts']:
     faces = {}
     for face in ('up', 'north', 'east', 'south', 'west', 'down'):
         if mat.startswith('#'):
@@ -130,15 +153,18 @@ for frm, to, mat in design['parts']:
                 sheet[cy + y][cx + x] = PAINTERS[mat](x, y, w, h, face)
         faces[face] = {'texture': '#sheet', 'uv': [cx * UV, cy * UV, (cx + w) * UV, (cy + h) * UV]}
         cx += w; row_h = max(row_h, h)
-    elements.append({'from': frm, 'to': to, 'faces': faces})
+    (groups.setdefault(group[0], []) if group else elements).append({'from': frm, 'to': to, 'faces': faces})
 
 os.makedirs(os.path.join(A, 'textures/block'), exist_ok=True)
 write_png(os.path.join(A, f'textures/block/{DESIGN}.png'), sheet)
 textures = {'sheet': f'ars_arche:block/{DESIGN}', 'particle': f'ars_arche:block/{DESIGN}', **design['textures']}
-model = {'parent': 'minecraft:block/block', 'render_type': 'minecraft:cutout', 'texture_size': [SIZE, SIZE], 'textures': textures, 'elements': elements}
-for path, data in ((f'models/block/{DESIGN}.json', model),
-                   (f'blockstates/{DESIGN}.json', {'variants': {'': {'model': f'ars_arche:block/{DESIGN}'}}}),
-                   (f'models/item/{DESIGN}.json', {'parent': f'ars_arche:block/{DESIGN}'})):
+def model(els):
+    return {'parent': 'minecraft:block/block', 'render_type': 'minecraft:cutout', 'texture_size': [SIZE, SIZE], 'textures': textures, 'elements': els}
+files = [(f'models/block/{DESIGN}.json', model(elements)),
+         (f'blockstates/{DESIGN}.json', {'variants': {'': {'model': f'ars_arche:block/{DESIGN}'}}}),
+         (f'models/item/{DESIGN}.json', model(elements + sum(groups.values(), [])) if groups else {'parent': f'ars_arche:block/{DESIGN}'})]
+files += [(f'models/block/{DESIGN}_{g}.json', model(els)) for g, els in groups.items()]
+for path, data in files:
     os.makedirs(os.path.dirname(os.path.join(A, path)), exist_ok=True)
     open(os.path.join(A, path), 'w').write(json.dumps(data, indent=2) + '\n')
 print('ok', cy + row_h, 'rows used')

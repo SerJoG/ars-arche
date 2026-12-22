@@ -31,5 +31,6 @@
   "ars_nouveau.augment_desc.glyph_light_siphon_glyph_aoe": "Siphons a wider area of glowstone.",
   "ars_nouveau.augment_desc.glyph_light_siphon_glyph_pierce": "Siphons deeper into the glowstone.",
   "block.ars_arche.darkness_jar": "Darkness Jar",
-  "block.ars_arche.creative_darkness_jar": "Creative Darkness Jar"
+  "block.ars_arche.creative_darkness_jar": "Creative Darkness Jar",
+  "block.ars_arche.darkness_sourcelink": "Darkness Sourcelink"
 }

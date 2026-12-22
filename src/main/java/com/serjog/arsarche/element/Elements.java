@@ -69,10 +69,12 @@ public final class Elements {
     public static final Element DARKNESS = new Element("darkness", "Darkness", "sculk", SpellSchools.NECROMANCY, new ParticleColor(30, 180, 190),
             // Caged vial of models/block/darkness_jar: base, vial with bars, lid, crescent finial.
             Shapes.or(Block.box(3, 0, 3, 13, 2.5, 13), Block.box(4, 2.5, 4, 12, 14, 12), Block.box(5.5, 14, 7.5, 10.5, 16, 8.5)),
-            Shapes.block(), // shortcut: placeholder until the Darkness Sourcelink (#32) has its model.
+            // Eclipse of models/block/darkness_sourcelink: base, pillar and cradle, and the space the spinning ring and core sweep.
+            Shapes.or(Block.box(2, 0, 2, 14, 2.5, 14), Block.box(5, 2.5, 5, 11, 7, 11), Block.box(2.25, 7, 2.25, 13.75, 16, 13.75)),
             JarAmbient.SOULS, 0, 0, ArsArcheConfig.element("darkness", 50, 100));
     public static final ArsArche.JarBlocks DARKNESS_JAR = ArsArche.registerJar(DARKNESS);
     public static final ArsArche.JarBlocks CREATIVE_DARKNESS_JAR = ArsArche.registerCreativeJar(DARKNESS);
+    public static final ArsArche.SourcelinkBlocks DARKNESS_SOURCELINK = ArsArche.registerSourcelink(DARKNESS);
 
     /** Every glyph of the mod, for the creative tab. */
     public static final java.util.List<EffectSiphon> GLYPHS = java.util.List.of(WATER_SIPHON, FIRE_SIPHON, EARTH_SIPHON, LIGHT_SIPHON);
