@@ -5,10 +5,13 @@ import com.serjog.arsarche.ArsArche;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -65,6 +68,54 @@ public class SourcelinkGameTest {
     @GameTest(template = "platform", timeoutTicks = 300)
     public static void darknessNoJarInRangeDoesNothing(GameTestHelper helper) {
         noJar(helper, Elements.DARKNESS_SOURCELINK, Blocks.SCULK);
+    }
+
+    // Each lightning test in its own batch: a bolt in a test running alongside would reach this one's sourcelink.
+    @GameTest(template = "platform", timeoutTicks = 300, batch = "lightning_real")
+    public static void lightningStrikeOnRodFillsJars(GameTestHelper helper) {
+        helper.setBlock(LINK, Elements.LIGHTNING_SOURCELINK.block().get());
+        helper.setBlock(JAR, Elements.LIGHTNING_JAR.block().get());
+        helper.setBlock(LEFT, Blocks.LIGHTNING_ROD);
+        LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(helper.getLevel());
+        bolt.moveTo(Vec3.atBottomCenterOf(helper.absolutePos(LEFT).above()));
+        helper.getLevel().addFreshEntity(bolt);
+        helper.runAfterDelay(5, () -> {
+            helper.assertValueEqual(helper.<ElementJarBlockEntity>getBlockEntity(JAR).getSource(),
+                    Elements.LIGHTNING.config().sourcelinkPerBlock().getAsInt(), "one strike's burst");
+            helper.succeed();
+        });
+    }
+
+    /** /summon with the rod's own coordinates puts the bolt inside the rod; that counts too. */
+    @GameTest(template = "platform", timeoutTicks = 300, batch = "lightning_summoned")
+    public static void lightningBoltInsideRodCounts(GameTestHelper helper) {
+        helper.setBlock(LINK, Elements.LIGHTNING_SOURCELINK.block().get());
+        helper.setBlock(JAR, Elements.LIGHTNING_JAR.block().get());
+        helper.setBlock(LEFT, Blocks.LIGHTNING_ROD);
+        LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(helper.getLevel());
+        bolt.moveTo(Vec3.atBottomCenterOf(helper.absolutePos(LEFT)));
+        helper.getLevel().addFreshEntity(bolt);
+        helper.runAfterDelay(5, () -> {
+            helper.assertValueEqual(helper.<ElementJarBlockEntity>getBlockEntity(JAR).getSource(),
+                    Elements.LIGHTNING.config().sourcelinkPerBlock().getAsInt(), "one strike's burst");
+            helper.succeed();
+        });
+    }
+
+    /** A bolt that misses the rod gives nothing, and a rod alone never feeds the sourcelink. */
+    @GameTest(template = "platform", timeoutTicks = 300, batch = "lightning_miss")
+    public static void lightningOnlyStrikesOnRodsCount(GameTestHelper helper) {
+        helper.setBlock(LINK, Elements.LIGHTNING_SOURCELINK.block().get());
+        helper.setBlock(JAR, Elements.LIGHTNING_JAR.block().get());
+        helper.setBlock(LEFT, Blocks.LIGHTNING_ROD);
+        BlockPos stone = helper.absolutePos(RIGHT.below());
+        LightningBolt miss = EntityType.LIGHTNING_BOLT.create(helper.getLevel());
+        miss.moveTo(Vec3.atBottomCenterOf(stone.above()));
+        helper.getLevel().addFreshEntity(miss);
+        helper.runAfterDelay(WAIT, () -> {
+            helper.assertValueEqual(helper.<ElementJarBlockEntity>getBlockEntity(JAR).getSource(), 0, "stored");
+            helper.succeed();
+        });
     }
 
     @GameTest(template = "platform", timeoutTicks = 300)

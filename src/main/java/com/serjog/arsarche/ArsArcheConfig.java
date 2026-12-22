@@ -9,9 +9,14 @@ public final class ArsArcheConfig {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
     public static Element.Config element(String id, int sourcelinkPerBlock, int siphonPerUse) {
+        return element(id, sourcelinkPerBlock, siphonPerUse, "Source a sourcelink makes per " + id + " source block in range, every 5 seconds.");
+    }
+
+    /** With its own description of sourcelinkPerBlock, for an element whose sourcelink works differently (lightning: per strike). */
+    public static Element.Config element(String id, int sourcelinkPerBlock, int siphonPerUse, String sourcelinkComment) {
         BUILDER.push(id);
         var config = new Element.Config(
-                BUILDER.comment("Source a sourcelink makes per " + id + " source block in range, every 5 seconds.")
+                BUILDER.comment(sourcelinkComment)
                         .defineInRange("sourcelinkPerBlock", sourcelinkPerBlock, 0, 10000),
                 BUILDER.comment("Source the siphon glyph gives per use of a source block.")
                         .defineInRange("siphonPerUse", siphonPerUse, 0, 10000));

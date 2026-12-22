@@ -120,6 +120,26 @@ DESIGNS = {
             ([6.5, 8.5, 6.5], [9.5, 13.5, 9.5], '#core', 'core'),
         ],
     },
+    # Storm pylon: a purple base with gold trim, a purple plinth, a glowing cell of Lightning Source framed by gold
+    # posts, a purple cap, and a gold forked conductor on top.
+    'lightning_sourcelink': {
+        'textures': {'core': 'ars_arche:block/lightning_source_still'},
+        'parts': [
+            ([2, 0, 2], [14, 2, 14], 'purple'),               # base
+            ([2.5, 2, 2.5], [13.5, 2.5, 13.5], 'gold'),       # trim
+            ([4, 2.5, 4], [12, 6.5, 12], 'purple'),           # plinth
+            ([5, 6.5, 5], [11, 10.5, 11], '#core'),           # charged cell
+            ([4.5, 6.5, 4.5], [5.5, 10.5, 5.5], 'gold'),      # posts
+            ([10.5, 6.5, 4.5], [11.5, 10.5, 5.5], 'gold'),
+            ([4.5, 6.5, 10.5], [5.5, 10.5, 11.5], 'gold'),
+            ([10.5, 6.5, 10.5], [11.5, 10.5, 11.5], 'gold'),
+            ([5.5, 10.5, 5.5], [10.5, 12.5, 10.5], 'purple'), # cap
+            ([6, 12.5, 7.5], [10, 13.5, 8.5], 'gold'),        # conductor: crossbar, prongs, spike
+            ([6, 13.5, 7.5], [7, 15.5, 8.5], 'gold'),
+            ([9, 13.5, 7.5], [10, 15.5, 8.5], 'gold'),
+            ([7.5, 13.5, 7.5], [8.5, 16, 8.5], 'gold'),
+        ],
+    },
 }
 
 def face_dims(frm, to, face):

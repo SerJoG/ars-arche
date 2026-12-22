@@ -29,6 +29,7 @@ An [Ars Nouveau](https://github.com/baileyholl/Ars-Nouveau) addon for NeoForge 1
 
 **Lightning** (in progress):
 - **Lightning Jar**: stores Lightning Source; a tesla coil throwing small lightning bolts that glows brighter as it fills.
+- **Lightning Sourcelink**: a storm pylon. A real lightning strike on a lightning rod within 4 blocks gives it a big burst of Lightning Source (2500 by default); rods alone give nothing.
 
 Every element also has a **Creative Jar** (always full, gives and takes any amount). Everything is in the **Ars Arche** creative tab.
 
@@ -45,13 +46,15 @@ Everything below works with plain datapacks and with [KubeJS](https://kubejs.com
 | `sourcelinkPerBlock` | 50 | Source per source block in range, every 5 seconds |
 | `siphonPerUse` | 100 | Source per siphon glyph use of a source block |
 
+For `[lightning]`, `sourcelinkPerBlock` (default 2500) is the Source per real lightning strike on a rod near the sourcelink.
+
 The glyphs' mana cost and tier are in Ars Nouveau's own glyph config.
 
 Client: `config/ars_arche-client.toml` → `ambientJarParticles` (default `true`) turns the idle glow around jars on or off.
 
 ### Tags
 
-`ars_arche:<element>_sources` (block tags): blocks that feed that element's sourcelink and siphon glyph. `ars_arche:water_sources` contains `minecraft:water`, `ars_arche:fire_sources` contains `minecraft:lava`, `ars_arche:earth_sources` contains `minecraft:grass_block`, `ars_arche:light_sources` contains `minecraft:glowstone`, `ars_arche:darkness_sources` contains `minecraft:sculk`. A fluid counts only as a full source block, never flowing.
+`ars_arche:<element>_sources` (block tags): blocks that feed that element's sourcelink and siphon glyph. `ars_arche:water_sources` contains `minecraft:water`, `ars_arche:fire_sources` contains `minecraft:lava`, `ars_arche:earth_sources` contains `minecraft:grass_block`, `ars_arche:light_sources` contains `minecraft:glowstone`, `ars_arche:darkness_sources` contains `minecraft:sculk`. Lightning is different: `ars_arche:lightning_rods` (default `minecraft:lightning_rod`) are the rods whose strikes feed the Lightning Sourcelink. A fluid counts only as a full source block, never flowing.
 
 ```js
 // kubejs/server_scripts/water_sources.js

@@ -39,5 +39,6 @@
   "ars_nouveau.augment_desc.glyph_darkness_siphon_glyph_aoe": "Siphons a wider area of sculk.",
   "ars_nouveau.augment_desc.glyph_darkness_siphon_glyph_pierce": "Siphons deeper into the sculk.",
   "block.ars_arche.lightning_jar": "Lightning Jar",
-  "block.ars_arche.creative_lightning_jar": "Creative Lightning Jar"
+  "block.ars_arche.creative_lightning_jar": "Creative Lightning Jar",
+  "block.ars_arche.lightning_sourcelink": "Lightning Sourcelink"
 }
