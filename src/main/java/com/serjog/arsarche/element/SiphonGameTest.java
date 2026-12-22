@@ -4,6 +4,7 @@ import com.hollingsworth.arsnouveau.api.registry.GlyphRegistry;
 import com.serjog.arsarche.ArsArche;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.Items;
@@ -127,6 +128,34 @@ public class SiphonGameTest {
     @GameTest(template = "platform")
     public static void darknessIgnoresDeepslateAndSculkCatalysts(GameTestHelper helper) {
         ignores(helper, Elements.DARKNESS_SIPHON, Elements.DARKNESS_JAR, Blocks.DEEPSLATE.defaultBlockState(), Blocks.SCULK_CATALYST.defaultBlockState());
+    }
+
+    /** Own batch: the thunderstorm is world-wide, so no other test runs during it. */
+    @GameTest(template = "platform", batch = "thunderstorm", timeoutTicks = 900)
+    public static void lightningSiphonsRodsInThunderstormsWithCooldown(GameTestHelper helper) {
+        helper.assertTrue(GlyphRegistry.getSpellpartMap().containsKey(Elements.LIGHTNING_SIPHON.getRegistryName()), "glyph registered");
+        helper.setBlock(JAR, Elements.LIGHTNING_JAR.block().get());
+        helper.setBlock(SOURCE, Blocks.LIGHTNING_ROD);
+        helper.setBlock(OTHER, Blocks.COPPER_BLOCK);
+        ServerLevel level = helper.getLevel();
+        BlockPos rod = helper.absolutePos(SOURCE);
+        int perUse = Elements.LIGHTNING.config().siphonPerUse().getAsInt();
+        helper.assertValueEqual(Elements.LIGHTNING_SIPHON.siphon(level, rod), 0, "clear weather");
+        level.setWeatherParameters(0, 6000, true, true);
+
+        // Rain and thunder fade in over about 100 ticks before the world counts as thundering.
+        helper.runAfterDelay(120, () -> {
+            helper.assertValueEqual(Elements.LIGHTNING_SIPHON.siphon(level, helper.absolutePos(OTHER)), 0, "not a rod");
+            helper.assertValueEqual(Elements.LIGHTNING_SIPHON.siphon(level, rod), perUse, "first use");
+            helper.assertValueEqual(Elements.LIGHTNING_SIPHON.siphon(level, rod), 0, "cooling down");
+            helper.assertBlockPresent(Blocks.LIGHTNING_ROD, SOURCE);
+            helper.runAfterDelay(Elements.LIGHTNING_ROD_COOLDOWN.getAsInt() * 20L + 1, () -> {
+                helper.assertValueEqual(Elements.LIGHTNING_SIPHON.siphon(level, rod), perUse, "cooled down");
+                level.setWeatherParameters(6000, 0, false, false);
+                helper.assertValueEqual(helper.<ElementJarBlockEntity>getBlockEntity(JAR).getSource(), 2 * perUse, "jar");
+                helper.succeed();
+            });
+        });
     }
 
     @GameTest(template = "platform")

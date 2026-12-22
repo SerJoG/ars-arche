@@ -71,6 +71,19 @@ SYMBOLS = {
         "...kkkk...",
         "..........",
     ], {'k': (5, 22, 30), 'd': (13, 62, 72), 'm': (20, 92, 104), 'c': (80, 230, 235)}),
+    'lightning': ([  # zigzag bolt; k=outline, v=violet, w=white-hot core
+        ".....kkkk.",
+        "....kvwvk.",
+        "...kvwvk..",
+        "..kvwvkkk.",
+        ".kvwwwwvk.",
+        ".kkkkvwvk.",
+        "....kvwk..",
+        "...kvwk...",
+        "..kvwk....",
+        "..kwk.....",
+        "..kk......",
+    ], {'k': (72, 52, 150), 'v': (190, 170, 255), 'w': (255, 255, 255)}),
 }
 element, out = sys.argv[1], sys.argv[2]
 img = [list(r) for r in read(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'glyph_frame_component.png'))]

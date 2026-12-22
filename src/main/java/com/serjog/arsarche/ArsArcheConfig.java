@@ -25,6 +25,15 @@ public final class ArsArcheConfig {
         return config;
     }
 
+    /** Lightning only: how long a rod rests after the Lightning Siphon used it. */
+    public static ModConfigSpec.IntValue lightningRodCooldown() {
+        BUILDER.push("lightning");
+        var value = BUILDER.comment("Seconds a lightning rod needs to cool down after the Lightning Siphon glyph used it.")
+                .defineInRange("rodCooldownSeconds", 30, 0, 3600);
+        BUILDER.pop();
+        return value;
+    }
+
     private static final ModConfigSpec.Builder CLIENT_BUILDER = new ModConfigSpec.Builder();
 
     /** config/ars_arche-client.toml */

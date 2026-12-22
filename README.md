@@ -27,9 +27,10 @@ An [Ars Nouveau](https://github.com/baileyholl/Ars-Nouveau) addon for NeoForge 1
 - **Darkness Sourcelink**: an eclipse, a spinning gold ring around a dark core turning the other way, that makes Darkness Source from sculk nearby and keeps it.
 - **Darkness Siphon** glyph: draws the Darkness out of sculk; a sculk block lasts 3 uses, then fades back to deepslate. Its spell school is Darkness.
 
-**Lightning** (in progress):
+**Lightning**:
 - **Lightning Jar**: stores Lightning Source; a tesla coil throwing small lightning bolts that glows brighter as it fills.
 - **Lightning Sourcelink**: a storm pylon. A real lightning strike on a lightning rod within 4 blocks gives it a big burst of Lightning Source (2500 by default); rods alone give nothing.
+- **Lightning Siphon** glyph: cast on a lightning rod during a thunderstorm to draw Lightning Source from the storm; the rod is kept but then cools down (30 s by default).
 
 Every element also has a **Creative Jar** (always full, gives and takes any amount). Everything is in the **Ars Arche** creative tab.
 
@@ -46,7 +47,7 @@ Everything below works with plain datapacks and with [KubeJS](https://kubejs.com
 | `sourcelinkPerBlock` | 50 | Source per source block in range, every 5 seconds |
 | `siphonPerUse` | 100 | Source per siphon glyph use of a source block |
 
-For `[lightning]`, `sourcelinkPerBlock` (default 2500) is the Source per real lightning strike on a rod near the sourcelink.
+For `[lightning]`, `sourcelinkPerBlock` (default 2500) is the Source per real lightning strike on a rod near the sourcelink, `siphonPerUse` defaults to 500, and `rodCooldownSeconds` (default 30) is how long a rod rests after the Lightning Siphon used it.
 
 The glyphs' mana cost and tier are in Ars Nouveau's own glyph config.
 
@@ -92,7 +93,7 @@ ServerEvents.recipes(event => {
 
 Usable from other mods or KubeJS (`Java.loadClass`), with an element from `com.serjog.arsarche.element.Elements` (e.g. `Elements.WATER`):
 - `ElementJarBlockEntity.fillNearbyJars(ServerLevel, BlockPos, Element, int range, int amount)`
-- `Elements.WATER_SIPHON.siphon(ServerLevel, BlockPos)` (also `FIRE_SIPHON`, `EARTH_SIPHON`, `LIGHT_SIPHON`, `DARKNESS_SIPHON`)
+- `Elements.WATER_SIPHON.siphon(ServerLevel, BlockPos)` (also `FIRE_SIPHON`, `EARTH_SIPHON`, `LIGHT_SIPHON`, `DARKNESS_SIPHON`, `LIGHTNING_SIPHON`)
 - `Element.isSource(BlockState)`
 
 ## Development

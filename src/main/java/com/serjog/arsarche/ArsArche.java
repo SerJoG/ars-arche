@@ -69,6 +69,12 @@ public class ArsArche {
                     .serialize(Codec.unboundedMap(Codec.STRING.xmap(Long::parseLong, String::valueOf), Codec.INT).xmap(HashMap::new, m -> m), m -> !m.isEmpty())
                     .build());
 
+    /** Per chunk: game time at which each lightning rod can be siphoned again (key: BlockPos.asLong). Saved with the chunk. */
+    public static final Supplier<AttachmentType<Map<Long, Long>>> ROD_COOLDOWNS = ATTACHMENTS.register("rod_cooldowns",
+            () -> AttachmentType.<Map<Long, Long>>builder(() -> new HashMap<>())
+                    .serialize(Codec.unboundedMap(Codec.STRING.xmap(Long::parseLong, String::valueOf), Codec.LONG).xmap(HashMap::new, m -> m), m -> !m.isEmpty())
+                    .build());
+
 
     /** An element's jar block (id &lt;element&gt;_jar) and its block entity type. */
     public record JarBlocks(DeferredBlock<ElementJarBlock> block, DeferredHolder<BlockEntityType<?>, BlockEntityType<ElementJarBlockEntity>> entity) {}

@@ -27,6 +27,7 @@ py gen_glyph.py fire $ASSETS/textures/item/fire_siphon.png
 py gen_glyph.py earth $ASSETS/textures/item/earth_siphon.png
 py gen_glyph.py light $ASSETS/textures/item/light_siphon.png
 py gen_glyph.py darkness $ASSETS/textures/item/darkness_siphon.png
+py gen_glyph.py lightning $ASSETS/textures/item/lightning_siphon.png
 py gen_school.py darkness $ASSETS $ROOT/src/main/resources/assets/ars_nouveau
 py gen_structure_empty.py $DATA/structure/empty.nbt
 py gen_structure_platform.py $DATA/structure/platform.nbt

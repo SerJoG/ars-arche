@@ -89,14 +89,16 @@ public final class Elements {
             // Storm pylon of models/block/lightning_sourcelink: base, plinth, cell with posts, cap, conductor.
             Shapes.or(Block.box(2, 0, 2, 14, 2.5, 14), Block.box(4, 2.5, 4, 12, 6.5, 12), Block.box(4.5, 6.5, 4.5, 11.5, 10.5, 11.5),
                     Block.box(5.5, 10.5, 5.5, 10.5, 12.5, 10.5), Block.box(6, 12.5, 7.5, 10, 16, 8.5)),
-            JarAmbient.SPARKS, 10, 0, ArsArcheConfig.element("lightning", 2500, 100,
+            JarAmbient.SPARKS, 10, 0, ArsArcheConfig.element("lightning", 2500, 500,
                     "Source each Lightning Sourcelink near a rod gets per real lightning strike on that rod (see LightningStrikes)."));
     public static final ArsArche.JarBlocks LIGHTNING_JAR = ArsArche.registerJar(LIGHTNING);
     public static final ArsArche.JarBlocks CREATIVE_LIGHTNING_JAR = ArsArche.registerCreativeJar(LIGHTNING);
     public static final ArsArche.SourcelinkBlocks LIGHTNING_SOURCELINK = ArsArche.registerSourcelink(LIGHTNING);
+    public static final net.neoforged.neoforge.common.ModConfigSpec.IntValue LIGHTNING_ROD_COOLDOWN = ArsArcheConfig.lightningRodCooldown();
+    public static final EffectSiphon LIGHTNING_SIPHON = new EffectLightningSiphon();
 
     /** Every glyph of the mod, for the creative tab. */
-    public static final java.util.List<EffectSiphon> GLYPHS = java.util.List.of(WATER_SIPHON, FIRE_SIPHON, EARTH_SIPHON, LIGHT_SIPHON, DARKNESS_SIPHON);
+    public static final java.util.List<EffectSiphon> GLYPHS = java.util.List.of(WATER_SIPHON, FIRE_SIPHON, EARTH_SIPHON, LIGHT_SIPHON, DARKNESS_SIPHON, LIGHTNING_SIPHON);
 
     private Elements() {}
 }

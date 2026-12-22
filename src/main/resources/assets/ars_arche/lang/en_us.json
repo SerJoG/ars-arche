@@ -40,5 +40,9 @@
   "ars_nouveau.augment_desc.glyph_darkness_siphon_glyph_pierce": "Siphons deeper into the sculk.",
   "block.ars_arche.lightning_jar": "Lightning Jar",
   "block.ars_arche.creative_lightning_jar": "Creative Lightning Jar",
-  "block.ars_arche.lightning_sourcelink": "Lightning Sourcelink"
+  "block.ars_arche.lightning_sourcelink": "Lightning Sourcelink",
+  "ars_arche.glyph_name.glyph_lightning_siphon": "Lightning Siphon",
+  "ars_arche.glyph_desc.glyph_lightning_siphon": "Cast on a lightning rod during a thunderstorm to draw Lightning Source from the storm into nearby Lightning Jars. The rod is kept, but then needs 30 seconds to cool down. Nothing happens in clear weather or without a jar in range.",
+  "ars_nouveau.augment_desc.glyph_lightning_siphon_glyph_aoe": "Siphons more lightning rods at once.",
+  "ars_nouveau.augment_desc.glyph_lightning_siphon_glyph_pierce": "Reaches lightning rods further in."
 }
